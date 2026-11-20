@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#182d29">
+<title>啾啾奇想乐园 · 汽车、寻宝和魔法树</title>
+<link rel="stylesheet" href="assets/juju-playground.css?v=cars1-20">
+</head>
+<body>
+<header><div><div class="kicker">JUJU · LITTLE BIG IDEAS</div><h1>啾啾奇想乐园</h1></div><div class="header-actions"><button class="full" id="fullscreen">⛶ 大屏玩</button><a class="back" href="big-bang.html">以前的游戏</a></div></header>
+<nav class="tabs" aria-label="选择游戏">
+<button class="tab" data-mode="carrier" aria-pressed="true"><span>🚛</span>拖车摔小车</button>
+<button class="tab" data-mode="convoy" aria-pressed="false"><span>🚗</span>20 辆撞铁墙</button>
+<button class="tab" data-mode="beef" aria-pressed="false"><span>🥩</span>牛肉压扁</button>
+<button class="tab" data-mode="treasure" aria-pressed="false"><span>⛏️</span>挖土寻宝</button>
+<button class="tab" data-mode="fruit" aria-pressed="false"><span>🌳</span>火龙果魔法树</button>
+</nav>
+<main>
+<section class="intro"><div><h2 id="title">拖车摔小车</h2><p id="instruction">大拖车装满 8 辆小汽车。点“出发撞铁墙”，看看小汽车怎么飞出去！</p></div><button class="listen" id="listen">🔊 听玩法</button></section>
+<div class="stage" id="stage"><canvas id="scene" aria-label="拖车摔小车游戏画面"></canvas><div class="badge" id="badge">汽车已装好 · 等你出发</div><div class="dig-grid" id="digGrid" aria-label="32 块土地，藏着 20 辆汽车，按住空格挖宝" hidden></div><div class="toast" id="toast" role="status" aria-live="polite">双层大拖车，8 辆小汽车，都准备好啦！</div><section class="reveal" id="reveal" role="dialog" aria-modal="true" aria-labelledby="prizeName" hidden><div class="reveal-rays"></div><div class="reveal-ring"></div><div class="sparkles" id="sparkles"></div><div class="chest-pop"></div><div class="reveal-card"><p class="reveal-kicker">CAR DISCOVERED · 汽车宝藏</p><h3 id="prizeName"></h3><div class="prize-frame"><img id="prizeImage" alt=""></div><p class="reveal-sub" id="prizeDescription"></p><button class="reveal-continue" id="revealContinue">按空格 · 继续寻宝</button></div></section></div>
+<section class="garage" id="garage" hidden><div class="garage-label">20 辆汽车<br>收藏车库</div><div class="garage-list" id="garageList"></div></section>
+<section class="controls"><div class="stat"><strong id="counter">装载 8 / 8 辆</strong><small id="detail">撞墙 → 飞出去 → 落地摔成零件</small></div><button class="primary" id="action">出发撞铁墙！</button><button class="reset" id="reset">重新玩</button></section>
+</main>
+<p class="mode-tip">按住空格连续挖 / 压 · 方向键选土地 · 数字 1–5 换游戏 · F 大屏 · L 女声讲解 <a class="credits" href="https://cars.disney.com/" target="_blank" rel="noopener">角色图片 © Disney/Pixar</a></p>
+<script src="assets/juju-playground.js?v=cars1-20"></script>
+</body></html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Games — 啾啾的游戏</title>
+  <meta name="description" content="啾啾做的六个网页小游戏，点开就能在浏览器里玩。">
+  <link rel="icon" href="/assets/favicon-transparent-6LjMKZ8U.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .games-wrap { width: min(960px, calc(100% - 48px)); }
+    .games { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 36px 28px; }
+    .game { margin: 0; display: flex; flex-direction: column; }
+    .game .shot { display: block; background: var(--paper); border: 1px solid var(--line); overflow: hidden; aspect-ratio: 16 / 10; }
+    .game .shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 300ms ease; }
+    .game .shot:hover img { transform: scale(1.03); }
+    .game h2 { margin: 16px 0 6px; font-size: 18px; }
+    .game h2 a { text-decoration: none; }
+    .game h2 a:hover { text-decoration: underline; }
+    .game p { margin: 0 0 14px; color: var(--quiet); font-size: 15px; line-height: 1.6; flex: 1; }
+    .game .play { align-self: flex-start; padding: 7px 14px; background: var(--yellow); color: #111; text-decoration: none; font-weight: 500; font-size: 15px; }
+    .game .play:hover { background: var(--ink); color: var(--canvas); }
+    @media (max-width: 700px) { .games { gap: 32px; } .games-wrap h1 { font-size: 32px; } }
+    @media (prefers-reduced-motion: reduce) { .game .shot img { transition: none; } }
+  </style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="wrap games-wrap">
+<nav class="mini" aria-label="Site">
+  <a href="/" aria-label="Home"></a>
+  <a href="/work/" aria-label="Work"></a>
+  <a href="/resume/" aria-label="Resume"></a>
+  <a href="/blog" aria-label="Blog"></a>
+  <a href="/thoughts" aria-label="Thoughts"></a>
+  <a href="/products" aria-label="Products"></a>
+  <a href="/game/" aria-label="Games"></a>
+</nav>
+<main id="content">
+<h1>Games</h1>
+<p class="lede">啾啾做的网页小游戏。点一个，直接在浏览器里玩。</p>
+<ul class="games">
+  <li class="game">
+    <a class="shot" href="big-bang.html"><img src="thumbs/big-bang.jpg" alt="啾啾的宇宙大爆炸" width="640" height="400" loading="lazy"></a>
+    <h2><a href="big-bang.html">啾啾的宇宙大爆炸</a></h2>
+    <p>在宇宙、山丘、恐龙、城市四个时代之间切换，点中目标就引爆，攒满能量放超级爆破。</p>
+    <a class="play" href="big-bang.html">开始玩 →</a>
+  </li>
+  <li class="game">
+    <a class="shot" href="dragonfruit-compressor.html"><img src="thumbs/dragonfruit-compressor.jpg" alt="火龙果奇妙压缩机" width="640" height="400" loading="lazy"></a>
+    <h2><a href="dragonfruit-compressor.html">火龙果奇妙压缩机</a></h2>
+    <p>六种玩法：水果榨汁、逐栋压楼、农场事故、黑洞吸星、捕蝇草捕虫、恐龙灭绝，按住就开压。</p>
+    <a class="play" href="dragonfruit-compressor.html">开始玩 →</a>
+  </li>
+  <li class="game">
+    <a class="shot" href="crash-lab.html"><img src="thumbs/crash-lab.jpg" alt="废车撞击实验室" width="640" height="400" loading="lazy"></a>
+    <h2><a href="crash-lab.html">废车撞击实验室</a></h2>
+    <p>挑一辆废车，踩油门冲向 17 关障碍，速度越快，变形和飞散的零件越多。</p>
+    <a class="play" href="crash-lab.html">开始玩 →</a>
+  </li>
+  <li class="game">
+    <a class="shot" href="hydraulic-crusher.html"><img src="thumbs/hydraulic-crusher.jpg" alt="液压压车厂" width="640" height="400" loading="lazy"></a>
+    <h2><a href="hydraulic-crusher.html">液压压车厂</a></h2>
+    <p>从轿车到双层运车架任选一辆废车，按住空格，液压机把它压成铁饼。</p>
+    <a class="play" href="hydraulic-crusher.html">开始玩 →</a>
+  </li>
+  <li class="game">
+    <a class="shot" href="playground.html"><img src="thumbs/playground.jpg" alt="啾啾奇想乐园" width="640" height="400" loading="lazy"></a>
+    <h2><a href="playground.html">啾啾奇想乐园</a></h2>
+    <p>拖车摔小车、20 辆车撞铁墙、牛肉压扁、挖土寻宝、火龙果魔法树，五个小游戏，还能听语音讲解。</p>
+    <a class="play" href="playground.html">开始玩 →</a>
+  </li>
+  <li class="game">
+    <a class="shot" href="paper-car/"><img src="thumbs/paper-car.jpg" alt="纸车车大冒险" width="640" height="400" loading="lazy"></a>
+    <h2><a href="paper-car/">纸车车大冒险</a></h2>
+    <p>开着纸做的小车换车道，接到 5 只小鸭，留心落下的星星和停着的车。</p>
+    <a class="play" href="paper-car/">开始玩 →</a>
+  </li>
+</ul>
+</main>
+<footer><p>© 2026 Zhang Lei · 游戏素材见 <a href="https://github.com/zyellowl/game">GitHub</a></p></footer>
+</div>
+<script src="/nav.js"></script>
+</body>
+</html>

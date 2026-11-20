@@ -1,0 +1,160 @@
+{
+  "provider": "Microsoft Edge online TTS",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "language": "zh-CN",
+  "gender": "female",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "clips": {
+    "carrier": {
+      "file": "carrier.mp3",
+      "text": "大拖车上装好了八辆小汽车。按一下空格，拖车就出发啦！撞上铁墙以后，小汽车会飞出去，掉到地上，摔成好多零件。",
+      "duration": 12.096,
+      "sha256": "3dc695fd825f95a29b1fb2713bb08e9bb9d634ec7754135dbe804e9df1037295"
+    },
+    "convoy": {
+      "file": "convoy.mp3",
+      "text": "二十辆汽车准备好啦！按一下空格，让车队出发。我们一起看看，它们撞上铁墙以后，会变成什么样子！",
+      "duration": 9.936,
+      "sha256": "bec6d9f6da1a82858e7873424597aa004b0e0025e526fd66fe7c43f26d77fdd6"
+    },
+    "beef": {
+      "file": "beef.mp3",
+      "text": "来做一张大大的牛肉饼吧！按住空格键，牛肉就会一下一下地变薄。松开空格就停。压五下，牛肉饼就做好啦！",
+      "duration": 11.376,
+      "sha256": "7da45ba12ac03a646707f0b3d611e86c4a71698c4f70bba474c68ef3626b88c7"
+    },
+    "treasure": {
+      "file": "treasure.mp3",
+      "text": "这次全是赛车总动员第一部的汽车！麦昆、板牙、车王和路霸，就藏在前面四块土里。按住空格键，挖开土，再打开宝箱。还有麦大叔、小红和公路上的四辆改装车，一共二十辆！看完登场动画，再按空格继续找吧！",
+      "duration": 21.456,
+      "sha256": "3f6a0bbb3e8677e4cea7c455717f9867459f2335de724e1d46463e89c8a5fc1b"
+    },
+    "fruit": {
+      "file": "fruit.mp3",
+      "text": "给火龙果穿上粉红色果皮，再把它种到土里。按空格，一步一步来。浇一浇水，小树就长大啦！再摇摇树，火龙果掉到小人头上，噗，小人变成火龙果啦！",
+      "duration": 15.48,
+      "sha256": "eb6e764e714bd002959b7c6d20ce110dafc5adcf181e521ebed91c2d6dbf2b93"
+    },
+    "found-mcqueen": {
+      "file": "found-mcqueen.mp3",
+      "text": "哇！是闪电麦昆！九十五号赛车，开进你的收藏车库啦！",
+      "duration": 6.48,
+      "sha256": "a7ab20ec9f1f9045cd482363f8c3b51f4d513f1f36866baadfa28d595bb68037"
+    },
+    "found-mater": {
+      "file": "found-mater.mp3",
+      "text": "找到板牙啦！看他的大门牙，好可爱呀！他要和麦昆一起陪你玩。",
+      "duration": 6.888,
+      "sha256": "fe309ff2ae6a998a79ffdc125bd7a96527ca79418a6b5c2ab7d98d0475dd1de3"
+    },
+    "found-sally": {
+      "file": "found-sally.mp3",
+      "text": "哇，是莎莉！漂亮的蓝色小跑车，也加入你的收藏啦！",
+      "duration": 5.544,
+      "sha256": "0cee024d16c9dd431227129ffd793fabbdaa33eb9c7465753feca92fcbd2f5c2"
+    },
+    "found-doc": {
+      "file": "found-doc.mp3",
+      "text": "太棒啦，是韩大夫！他可是一位厉害的赛车冠军呢！",
+      "duration": 5.28,
+      "sha256": "cc078b6d24363f689a32fe9f10b24209d871c143719ff9c6a7679581a9be0e38"
+    },
+    "found-guido": {
+      "file": "found-guido.mp3",
+      "text": "找到小叉车奇诺啦！小小的身体，换轮胎的速度可快啦！",
+      "duration": 5.832,
+      "sha256": "d4d63d2978aa79fea5a0b3446dd9e0815dba83ec4a4a28fcd218d5f396b21cab"
+    },
+    "found-luigi": {
+      "file": "found-luigi.mp3",
+      "text": "哇，是路易吉！黄色小汽车，开轮胎店的好朋友来啦！",
+      "duration": 5.736,
+      "sha256": "4a118fb7c2195483a3d5cac3949064b58715b0d78d3da8f880e4e5c037167333"
+    },
+    "found-sarge": {
+      "file": "found-sarge.mp3",
+      "text": "找到萨奇啦！绿色吉普车，精神十足地开进车库！",
+      "duration": 5.472,
+      "sha256": "c2c47b8c814df5c5ea9d01338fe290dd9bd6d62fc459fd561b11954d8ae6291a"
+    },
+    "found-fillmore": {
+      "file": "found-fillmore.mp3",
+      "text": "是菲尔莫！看这辆漂亮的彩绘小巴士，慢慢开，也很快乐！",
+      "duration": 6.216,
+      "sha256": "43bb3301884354c208a8f0fcebfbad4c0af7bbf87009aaf161f723beb026f3c4"
+    },
+    "found-flo": {
+      "file": "found-flo.mp3",
+      "text": "找到弗洛啦！薄荷绿色的汽车，小镇里的好朋友！",
+      "duration": 5.208,
+      "sha256": "b33b94a41ab330a6bd5fd25330b0c6ffdb896d693e6c54f9f9abc2b547f61a9f"
+    },
+    "found-ramone": {
+      "file": "found-ramone.mp3",
+      "text": "哇，是雷蒙！酷酷的汽车美容师，最喜欢漂亮的新颜色！",
+      "duration": 6.072,
+      "sha256": "1c8d05fa260efcace592b53c64d91fa197a564f7ac98a0423b62991d237b6d52"
+    },
+    "found-sheriff": {
+      "file": "found-sheriff.mp3",
+      "text": "警长来啦！黑白警车，和你一起守护小镇！",
+      "duration": 4.8,
+      "sha256": "706ac1899f5e1ebd2888a94933ef075e1b1bb3c285e5c7864a8ec828f3113767"
+    },
+    "found-king": {
+      "file": "found-king.mp3",
+      "text": "哇！你要找的车王来啦！蓝色的四十三号，漂亮的大尾翼！欢迎车王开进车库！",
+      "duration": 8.76,
+      "sha256": "534f532c092b9432e21252f2a59685ad8769b6eb155f8425325e0ca2e4b8017d"
+    },
+    "found-chick": {
+      "file": "found-chick.mp3",
+      "text": "找到路霸啦！绿色的八十六号赛车，麦昆在第一部里的对手，也被你挖出来啦！",
+      "duration": 7.44,
+      "sha256": "520ef7eef7c74ad9be201b513a3dd848db2cb88238769ad382d2970b6f6f19c2"
+    },
+    "found-mack": {
+      "file": "found-mack.mp3",
+      "text": "麦大叔来啦！红色的大卡车，专门运送麦昆去比赛。大家都坐好，准备出发！",
+      "duration": 8.136,
+      "sha256": "269f7b4a1ee2096407bbf520e9850428a011b5f6053875583e30fd2fcdd091ff"
+    },
+    "found-lizzie": {
+      "file": "found-lizzie.mp3",
+      "text": "找到丽兹啦！黑色的老爷车，水箱温泉镇里的老朋友！",
+      "duration": 5.496,
+      "sha256": "e6a7ddd64b5baee6db7db41c0fa825eff1e033eb60caf7ed56936584711ae448"
+    },
+    "found-red": {
+      "file": "found-red.mp3",
+      "text": "哇，是消防车小红！红红的大车，还喜欢给小镇的花浇水呢！",
+      "duration": 6.432,
+      "sha256": "7183bdc3fc46240e4dcb3a04b7b7a9b9ec7cc9bc6b78b3a427327868c9871e1c"
+    },
+    "found-boost": {
+      "file": "found-boost.mp3",
+      "text": "找到布斯特啦！灰紫色的改装车，车尾上有三个氮气瓶。他是公路捣蛋四人组里的一个！",
+      "duration": 8.736,
+      "sha256": "44e539d0ffa74f430a927ed33acd98818c6e5faf09ea48f9d93c133a272555ac"
+    },
+    "found-wingo": {
+      "file": "found-wingo.mp3",
+      "text": "找到温哥啦！绿色的改装车，后面有高高的大尾翼。他也是公路捣蛋四人组里的一个！",
+      "duration": 8.448,
+      "sha256": "c143a1149b8bcd85e61bfc6e3d810678c2c8cb93aa679ffa74c304ecd051b14c"
+    },
+    "found-dj": {
+      "file": "found-dj.mp3",
+      "text": "是迪杰音响车！蓝色的小车，车里装着大大的音响，最喜欢放音乐！",
+      "duration": 7.32,
+      "sha256": "89767dca4ef60ba17f0764bd87b175a7f020582d342f50248dc7dfac3db6e8ee"
+    },
+    "found-snotrod": {
+      "file": "found-snotrod.mp3",
+      "text": "啊嚏！找到橙色的喷嚏车啦！他就是公路上那个，一打喷嚏就会喷火的家伙！",
+      "duration": 8.112,
+      "sha256": "7821f3d9286c19ab9ab06d77ac39571a39fd1acd56597b5f78d1cffb70629a18"
+    }
+  }
+}

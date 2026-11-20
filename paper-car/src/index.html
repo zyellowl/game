@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5ecd5">
+<title>纸车车大冒险</title>
+<style>
+:root {
+  color-scheme: light;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color: #24473e;
+  background: #f6edd8;
+  --ink: #24473e;
+  --muted: #5a6d5c;
+  --paper: #fff8e7;
+  --line: #dfd0ab;
+  --green: #286653;
+  --amber: #ffd36d;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: clamp(12px,3vh,30px) max(12px,env(safe-area-inset-right)) 18px max(12px,env(safe-area-inset-left));
+  background: radial-gradient(ellipse at 18% 0%,#fff7e4 0%,#f7eed7 59%,#efe1bd 100%);
+}
+button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button:disabled { cursor: default; opacity: .55; }
+button:focus-visible { outline: 3px solid #bd6745; outline-offset: 4px; }
+[hidden] { display: none !important; }
+.shell { max-width: min(1080px, calc((100dvh - 194px) * 16 / 9)); min-width: min(100%, 640px); margin-inline: auto; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 2px 14px; }
+.brand { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
+.brand svg { width: 40px; height: 40px; flex-shrink: 0; }
+h1 { font-size: clamp(21px, 3vw, 31px); letter-spacing: .025em; line-height: 1.2; margin: 0; }
+.tools { display: flex; flex-wrap: nowrap; gap: 8px; }
+.tool {
+  min-height: 42px; display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--line); border-radius: 12px; background: #fff9e8;
+  color: var(--ink); font-size: 13px; padding: 7px 10px; font-weight: 650;
+}
+.tool:hover:not(:disabled) { background: #fff2ce; }
+.tool svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.frame {
+  background: var(--paper); border: 1px solid #dfcca3; border-radius: 25px;
+  padding: 9px; box-shadow: 0 6px 0 #dcceaa, 0 17px 35px #73583620;
+}
+.stage { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 17px; isolation: isolate; background: #b1e1e2; }
+canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.hud { position: absolute; z-index: 1; inset: 12px 12px auto; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; pointer-events: none; }
+.hud > div {
+  background: #fff7e2; border: 1px solid #d8c89c; border-radius: 12px; padding: 7px 11px;
+  box-shadow: 0 3px 0 #72675538; display: flex; align-items: center; gap: 7px;
+  font-size: 14px; font-weight: 750;
+}
+.hud svg { display: block; width: 25px; height: 22px; flex: none; }
+.hud .lives { gap: 3px; }
+.heart { color: #de765c; width: 21px !important; }
+.heart.spent { color: #d8c9ad; }
+.notice {
+  position: absolute; z-index: 2; left: 50%; top: 13px; transform: translateX(-50%);
+  text-align: center; background: #fff4cd; color: #66492e; border: 1px solid #dfb563;
+  border-radius: 8px; font-size: clamp(12px, 2vw, 17px); font-weight: 800;
+  padding: 7px 12px; box-shadow: 0 2px 0 #94714c39; width: max-content; max-width: 80%; pointer-events: none;
+}
+.stage.wave .notice { background: #ffd477; }
+.screen { z-index: 3; position: absolute; inset: 0; display: grid; align-items: center; justify-items: start; padding: clamp(13px,4vw,52px); background: linear-gradient(90deg,#eee1b651 0%,transparent 60%); }
+.screen.center { justify-items: center; background: #263c353b; }
+.panel {
+  position: relative; pointer-events: auto; width: min(375px,56%); background: #fff5dc;
+  border: 1px solid #e5c88d; border-radius: 18px 17px 19px 13px;
+  box-shadow: 0 4px 0 #ba8b4c77, 0 12px 26px #4f3e3b30; padding: clamp(15px,2.65vw,34px);
+  transform: rotate(-1.5deg);
+}
+.panel::before {
+  content: ""; position: absolute; top: -7px; width: 54px; height: 15px; left: calc(50% - 27px);
+  background: #f3ce7fca; transform: rotate(4deg); clip-path: polygon(0 5%,98% 0,100% 100%,1% 92%,5% 72%,0 54%,4% 26%);
+}
+.center .panel { width: min(350px, 84%); text-align: center; transform: none; }
+.panel h2 {
+  font-family: "PingFang SC","Microsoft YaHei",system-ui,sans-serif; margin: 0 0 .43em;
+  font-size: clamp(27px, 4.2vw, 52px); line-height: 1.1; letter-spacing: -.048em;
+  font-weight: 900; color: var(--ink);
+}
+.center .panel h2 { font-size: clamp(24px,3.6vw,42px); }
+.panel p { margin: 0 0 1.05em; font-size: clamp(13px,1.6vw,17px); line-height: 1.5; color: #516551; font-weight: 650; }
+.primary {
+  min-height: 49px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  padding: 8px 16px; border: 1px solid #234d3f; color: #fff8e1;
+  background: var(--green); font-weight: 850; font-size: clamp(15px,2vw,20px); box-shadow: 0 4px 0 #184739;
+}
+.primary:hover { background: #327b64; }
+.primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #184739; }
+.primary svg { width: 17px; height: 17px; fill: currentColor; }
+
+.drive-pad { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin: 13px 2px 3px; }
+.drive-pad button {
+  justify-self: stretch; min-height: 48px; display: flex; justify-content: center; align-items: center; gap: 7px;
+  background: #f0e7ca; border: 1px solid #d8c498; color: var(--ink); border-radius: 12px;
+  font-size: 15px; font-weight: 850; outline-offset: 2px; user-select: none;
+}
+.drive-pad button:hover:not(:disabled), .drive-pad button:active:not(:disabled) { background: #ffe5a1; }
+.drive-pad button:active:not(:disabled), .drive-pad button.pressed { box-shadow: inset 0 2px 0 #b7a57550; background: #ffe5a1; }
+.arrow { font-size: 22px; line-height: 1; }
+.control-tip { color: var(--muted); font-size: 13px; font-weight: 610; text-align: center; white-space: nowrap; }
+@media (max-width: 680px) {
+  body { padding-top: 10px; }
+  .bar { margin-bottom: 9px; }
+  .brand { gap: 4px; }
+  .brand svg { width: 33px; height: 33px; }
+  .tool { padding-inline: 8px; min-height: 39px; gap: 4px; }
+  .tools { gap: 5px; }
+  .tool svg { width: 14px; height: 14px; }
+  .frame { padding: 6px; border-radius: 19px; }
+  .stage { border-radius: 13px; aspect-ratio: 4 / 3; }
+  .screen { align-items: end; padding: 14px; background: linear-gradient(0deg,#e5dcb36b 0%,transparent 56%); }
+  .screen.center { align-items: center; }
+  .panel { width: min(340px,76%); padding: 13px 15px 15px; }
+  .panel h2 { margin-bottom: .22em; }
+  .panel p { margin-bottom: .62em; }
+  .primary { min-height: 39px; }
+  .hud { inset: 8px 8px auto; }
+  .hud > div { padding: 5px 8px; font-size: 12px; gap: 4px; }
+  .hud svg { width: 19px; height: 18px; }
+  .heart { width: 15px !important; }
+  .notice { top: 43px; padding-block: 4px; }
+  .drive-pad { gap: 8px; margin-top: 10px; }
+  .drive-pad button { min-height: 45px; font-size: 14px; }
+  .control-tip { display: none; }
+  .drive-pad { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 370px) {
+  .tool { padding-inline: 6px; }
+  .tool svg { display: none; }
+  .panel { width: 82%; }
+}
+@media (prefers-reduced-motion: reduce) { .panel { transform: none; } }
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="bar">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#e2ae51" d="m21 3 5 11 12 2-9 8 2 12-10-6-11 6 2-11-9-8 12-2z" transform="translate(0 2)"/><path fill="#ffcf62" stroke="#fff1b9" stroke-width="1.5" stroke-linejoin="round" d="m21 3 5 11 12 2-9 8 2 12-10-6-11 6 2-11-9-8 12-2z"/><path fill="#eda84a" d="m21 3 1 17 4-6 12 2-16 4 9 16-10-6 1-10-12 16 2-11 10-5-19-3 12-2 7 5z"/><circle cx="18" cy="20" r="1.3" fill="#635043"/><circle cx="24" cy="20" r="1.3" fill="#635043"/></svg>
+      <h1>纸车车大冒险</h1>
+    </div>
+    <div class="tools">
+      <button type="button" class="tool" id="sound" aria-label="关闭声音" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path id="sound-waves" d="M15 8a6 6 0 0 1 0 8m2.5-10a9 9 0 0 1 0 12"/></svg><span id="sound-label">声音</span>
+      </button>
+      <button type="button" class="tool" id="pause" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path id="pause-icon" d="M9 5v14M15 5v14"/></svg><span id="pause-label">暂停</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="frame" aria-label="游戏区域">
+    <div class="stage" id="stage">
+      <canvas id="world" width="1280" height="720" aria-label="纸车在三车道上接小鸭子和躲开落星"></canvas>
+      <div class="hud" id="hud" hidden>
+        <div>
+          <svg viewBox="0 0 36 31" aria-hidden="true"><path fill="#f2b849" d="M1 15c2 3 5 4 8 3 0-8 4-13 11-13 6 0 9 4 9 9l6 2-5 4c0 8-6 10-14 10C7 30 3 26 1 15z"/><path fill="#ffdc73" d="M1 14c5 5 8 4 10 2 0-7 3-12 10-12 6 0 9 4 9 9l5 2-6 4c0 7-6 9-13 9C7 28 3 24 1 14z"/><path fill="#ee9a4f" d="m29 13 6 2-6 4-3-2z"/><circle cx="24" cy="11" r="1.8" fill="#453e4c"/></svg>
+          <span id="duck-score" aria-live="polite">0 / 5</span>
+        </div>
+        <div class="lives" id="lives" aria-label="剩余 3 张纸车">
+          <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 22 2.4 12.6C-3.1 6.7 6.7.2 12 6.5c5.3-6.3 15.1.2 9.6 6.1z"/></svg>
+          <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 22 2.4 12.6C-3.1 6.7 6.7.2 12 6.5c5.3-6.3 15.1.2 9.6 6.1z"/></svg>
+          <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 22 2.4 12.6C-3.1 6.7 6.7.2 12 6.5c5.3-6.3 15.1.2 9.6 6.1z"/></svg>
+        </div>
+      </div>
+      <div class="notice" id="notice" role="status" hidden></div>
+      <div class="screen" id="screen">
+        <section class="panel">
+          <h2 id="screen-title">快来接小鸭！</h2>
+          <p id="screen-text">换车道，接到 5 只小鸭。留心落下的星星和停着的车。</p>
+          <button type="button" class="primary" id="action"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.9a1.2 1.2 0 0 0-1.8 1v14.2a1.2 1.2 0 0 0 1.8 1l12-7.1a1.2 1.2 0 0 0 0-2z"/></svg><span id="action-label">开始开车</span></button>
+        </section>
+      </div>
+    </div>
+    <div class="drive-pad">
+      <button type="button" id="lane-up" aria-label="往上换车道" disabled><span class="arrow" aria-hidden="true">↑</span> 往上</button>
+      <div class="control-tip">按 ↑ ↓ 或点击车道</div>
+      <button type="button" id="lane-down" aria-label="往下换车道" disabled><span class="arrow" aria-hidden="true">↓</span> 往下</button>
+    </div>
+  </section>
+</main>
+<script>
+/* GAME_JS */
+</script>
+</body>
+</html>
