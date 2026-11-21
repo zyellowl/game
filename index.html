@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Games — 啾啾的游戏</title>
-  <meta name="description" content="啾啾做的六个网页小游戏，点开就能在浏览器里玩。">
+  <meta name="description" content="啾啾做的网页小游戏，点开就能在浏览器里玩。">
   <link rel="icon" href="/assets/favicon-transparent-6LjMKZ8U.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,6 +21,7 @@
     .game h2 { margin: 16px 0 6px; font-size: 18px; }
     .game h2 a { text-decoration: none; }
     .game h2 a:hover { text-decoration: underline; }
+    .game .meta { margin: 0 0 8px; font-family: var(--mono); font-size: 12px; color: var(--quiet); flex: 0; letter-spacing: 0; }
     .game p { margin: 0 0 14px; color: var(--quiet); font-size: 15px; line-height: 1.6; flex: 1; }
     .game .play { align-self: flex-start; padding: 7px 14px; background: var(--yellow); color: #111; text-decoration: none; font-weight: 500; font-size: 15px; }
     .game .play:hover { background: var(--ink); color: var(--canvas); }
@@ -42,48 +43,85 @@
 </nav>
 <main id="content">
 <h1>Games</h1>
-<p class="lede">啾啾做的网页小游戏。点一个，直接在浏览器里玩。</p>
-<ul class="games">
+<p class="lede">啾啾做的网页小游戏。点一个，直接在浏览器里玩。每个游戏都写了开发日期和用到的模型。</p>
+<ul class="games" id="games">
   <li class="game">
-    <a class="shot" href="big-bang.html"><img src="thumbs/big-bang.jpg" alt="啾啾的宇宙大爆炸" width="640" height="400" loading="lazy"></a>
-    <h2><a href="big-bang.html">啾啾的宇宙大爆炸</a></h2>
-    <p>在宇宙、山丘、恐龙、城市四个时代之间切换，点中目标就引爆，攒满能量放超级爆破。</p>
-    <a class="play" href="big-bang.html">开始玩 →</a>
-  </li>
-  <li class="game">
-    <a class="shot" href="dragonfruit-compressor.html"><img src="thumbs/dragonfruit-compressor.jpg" alt="火龙果奇妙压缩机" width="640" height="400" loading="lazy"></a>
-    <h2><a href="dragonfruit-compressor.html">火龙果奇妙压缩机</a></h2>
-    <p>六种玩法：水果榨汁、逐栋压楼、农场事故、黑洞吸星、捕蝇草捕虫、恐龙灭绝，按住就开压。</p>
-    <a class="play" href="dragonfruit-compressor.html">开始玩 →</a>
-  </li>
-  <li class="game">
-    <a class="shot" href="crash-lab.html"><img src="thumbs/crash-lab.jpg" alt="废车撞击实验室" width="640" height="400" loading="lazy"></a>
-    <h2><a href="crash-lab.html">废车撞击实验室</a></h2>
-    <p>挑一辆废车，踩油门冲向 17 关障碍，速度越快，变形和飞散的零件越多。</p>
-    <a class="play" href="crash-lab.html">开始玩 →</a>
-  </li>
-  <li class="game">
-    <a class="shot" href="hydraulic-crusher.html"><img src="thumbs/hydraulic-crusher.jpg" alt="液压压车厂" width="640" height="400" loading="lazy"></a>
-    <h2><a href="hydraulic-crusher.html">液压压车厂</a></h2>
-    <p>从轿车到双层运车架任选一辆废车，按住空格，液压机把它压成铁饼。</p>
-    <a class="play" href="hydraulic-crusher.html">开始玩 →</a>
+    <a class="shot" href="cars/"><img src="thumbs/cars.jpg" alt="赛车总动员" width="640" height="400" loading="lazy"></a>
+    <h2><a href="cars/">赛车总动员</a></h2>
+    <p class="meta">开发日期：2026-11-20 · 模型：gpt-6.2-astra</p>
+    <p>3D 赛车大奖赛：在车库里挑车，选水果水道或日落弯道开跑，把对手撞飞，冲过终点。</p>
+    <a class="play" href="cars/">开始玩 →</a>
   </li>
   <li class="game">
     <a class="shot" href="playground.html"><img src="thumbs/playground.jpg" alt="啾啾奇想乐园" width="640" height="400" loading="lazy"></a>
     <h2><a href="playground.html">啾啾奇想乐园</a></h2>
+    <p class="meta">开发日期：2026-11-14 · 模型：gpt-6-astra</p>
     <p>拖车摔小车、20 辆车撞铁墙、牛肉压扁、挖土寻宝、火龙果魔法树，五个小游戏，还能听语音讲解。</p>
     <a class="play" href="playground.html">开始玩 →</a>
   </li>
   <li class="game">
     <a class="shot" href="paper-car/"><img src="thumbs/paper-car.jpg" alt="纸车车大冒险" width="640" height="400" loading="lazy"></a>
     <h2><a href="paper-car/">纸车车大冒险</a></h2>
+    <p class="meta">开发日期：2026-11-14 · 模型：gpt-6.1-sol</p>
     <p>开着纸做的小车换车道，接到 5 只小鸭，留心落下的星星和停着的车。</p>
     <a class="play" href="paper-car/">开始玩 →</a>
   </li>
+  <li class="game">
+    <a class="shot" href="mole-city/"><img src="thumbs/mole-city.jpg" alt="小鼹鼠的汽车城" width="640" height="400" loading="lazy"></a>
+    <h2><a href="mole-city/">小鼹鼠的汽车城</a></h2>
+    <p class="meta">开发日期：2026-11-14 · 模型：gpt-6-astra、gpt-6.1-sol</p>
+    <p>马路上麦昆车队开个不停，帮小鼹鼠把木塞推进排气筒，看车尾冒臭气；路边还有恐龙和动物，大树能砍倒。</p>
+    <a class="play" href="mole-city/">开始玩 →</a>
+  </li>
+  <li class="game">
+    <a class="shot" href="dragonfruit-compressor.html"><img src="thumbs/dragonfruit-compressor.jpg" alt="火龙果奇妙压缩机" width="640" height="400" loading="lazy"></a>
+    <h2><a href="dragonfruit-compressor.html">火龙果奇妙压缩机</a></h2>
+    <p class="meta">开发日期：2026-09-01 · 模型：gpt-5.6-sol</p>
+    <p>六种玩法：水果榨汁、逐栋压楼、农场事故、黑洞吸星、捕蝇草捕虫、恐龙灭绝，按住就开压。</p>
+    <a class="play" href="dragonfruit-compressor.html">开始玩 →</a>
+  </li>
+  <li class="game">
+    <a class="shot" href="hydraulic-crusher.html"><img src="thumbs/hydraulic-crusher.jpg" alt="液压压车厂" width="640" height="400" loading="lazy"></a>
+    <h2><a href="hydraulic-crusher.html">液压压车厂</a></h2>
+    <p class="meta">开发日期：2026-09-01 · 模型：gpt-5.6-sol</p>
+    <p>从轿车到双层运车架任选一辆废车，按住空格，液压机把它压成铁饼。</p>
+    <a class="play" href="hydraulic-crusher.html">开始玩 →</a>
+  </li>
+  <li class="game">
+    <a class="shot" href="crash-lab.html"><img src="thumbs/crash-lab.jpg" alt="废车撞击实验室" width="640" height="400" loading="lazy"></a>
+    <h2><a href="crash-lab.html">废车撞击实验室</a></h2>
+    <p class="meta">开发日期：2026-08-24 · 模型：gpt-5.6-sol</p>
+    <p>挑一辆废车，踩油门冲向 17 关障碍，速度越快，变形和飞散的零件越多。</p>
+    <a class="play" href="crash-lab.html">开始玩 →</a>
+  </li>
+  <li class="game">
+    <a class="shot" href="big-bang.html"><img src="thumbs/big-bang.jpg" alt="啾啾的宇宙大爆炸" width="640" height="400" loading="lazy"></a>
+    <h2><a href="big-bang.html">啾啾的宇宙大爆炸</a></h2>
+    <p class="meta">开发日期：2026-05-30 · 模型：Claude Code（模型待补充）、gpt-5.6-sol</p>
+    <p>在宇宙、山丘、恐龙、城市四个时代之间切换，点中目标就引爆，攒满能量放超级爆破。</p>
+    <a class="play" href="big-bang.html">开始玩 →</a>
+  </li>
 </ul>
 </main>
+<p class="quiet credits">《啾啾奇想乐园》《小鼹鼠的汽车城》《赛车总动员》里的汽车角色来自《赛车总动员》© Disney/Pixar，仅作家庭非商业用途；《赛车总动员》的 3D 车模和天空素材来源见游戏内致谢。</p>
 <footer><p>© 2026 Zhang Lei · 游戏素材见 <a href="https://github.com/zyellowl/game">GitHub</a></p></footer>
 </div>
+<script>
+(function () {
+  var list = document.getElementById("games");
+  if (!list || !window.fetch) return;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+  fetch("games.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (data) {
+    list.innerHTML = data.games.map(function (g) {
+      var models = (g.models && g.models.length) ? g.models.join("、") : "待补充";
+      return '<li class="game"><a class="shot" href="' + esc(g.href) + '"><img src="' + esc(g.thumb) + '" alt="' + esc(g.title) + '" width="640" height="400" loading="lazy"></a>' +
+        '<h2><a href="' + esc(g.href) + '">' + esc(g.title) + '</a></h2>' +
+        '<p class="meta">开发日期：' + esc(g.date || "待补充") + ' · 模型：' + esc(models) + '</p>' +
+        '<p>' + esc(g.summary) + '</p><a class="play" href="' + esc(g.href) + '">开始玩 →</a></li>';
+    }).join("");
+  }).catch(function () {});
+})();
+</script>
 <script src="/nav.js"></script>
 </body>
 </html>

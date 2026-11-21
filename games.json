@@ -1,0 +1,111 @@
+{
+  "note": "游戏列表数据，index.html 运行时读取。date：开发日期；models：开发时用的模型，查不到写“模型待补充”。",
+  "games": [
+    {
+      "slug": "cars",
+      "href": "cars/",
+      "title": "赛车总动员",
+      "summary": "3D 赛车大奖赛：在车库里挑车，选水果水道或日落弯道开跑，把对手撞飞，冲过终点。",
+      "thumb": "thumbs/cars.jpg",
+      "date": "2026-11-20",
+      "models": [
+        "gpt-6.2-astra"
+      ],
+      "date_source": "文件或项目目录的创建时间",
+      "model_source": "Codex 会话记录中的模型字段（按工作目录和日期对应）"
+    },
+    {
+      "slug": "playground",
+      "href": "playground.html",
+      "title": "啾啾奇想乐园",
+      "summary": "拖车摔小车、20 辆车撞铁墙、牛肉压扁、挖土寻宝、火龙果魔法树，五个小游戏，还能听语音讲解。",
+      "thumb": "thumbs/playground.jpg",
+      "date": "2026-11-14",
+      "models": [
+        "gpt-6-astra"
+      ],
+      "date_source": "文件或项目目录的创建时间",
+      "model_source": "Codex 会话记录中的模型字段（按工作目录和日期对应）"
+    },
+    {
+      "slug": "paper-car",
+      "href": "paper-car/",
+      "title": "纸车车大冒险",
+      "summary": "开着纸做的小车换车道，接到 5 只小鸭，留心落下的星星和停着的车。",
+      "thumb": "thumbs/paper-car.jpg",
+      "date": "2026-11-14",
+      "models": [
+        "gpt-6.1-sol"
+      ],
+      "date_source": "文件或项目目录的创建时间",
+      "model_source": "Codex 会话记录中的模型字段（按工作目录和日期对应）"
+    },
+    {
+      "slug": "mole-city",
+      "href": "mole-city/",
+      "title": "小鼹鼠的汽车城",
+      "summary": "马路上麦昆车队开个不停，帮小鼹鼠把木塞推进排气筒，看车尾冒臭气；路边还有恐龙和动物，大树能砍倒。",
+      "thumb": "thumbs/mole-city.jpg",
+      "date": "2026-11-14",
+      "models": [
+        "gpt-6-astra",
+        "gpt-6.1-sol"
+      ],
+      "date_source": "项目目录名中的日期与创建时间",
+      "model_source": "Codex 会话记录中的模型字段（按工作目录和日期对应）"
+    },
+    {
+      "slug": "dragonfruit-compressor",
+      "href": "dragonfruit-compressor.html",
+      "title": "火龙果奇妙压缩机",
+      "summary": "六种玩法：水果榨汁、逐栋压楼、农场事故、黑洞吸星、捕蝇草捕虫、恐龙灭绝，按住就开压。",
+      "thumb": "thumbs/dragonfruit-compressor.jpg",
+      "date": "2026-09-01",
+      "models": [
+        "gpt-5.6-sol"
+      ],
+      "date_source": "文件或项目目录的创建时间",
+      "model_source": "Codex 会话记录中的模型字段（按工作目录和日期对应）"
+    },
+    {
+      "slug": "hydraulic-crusher",
+      "href": "hydraulic-crusher.html",
+      "title": "液压压车厂",
+      "summary": "从轿车到双层运车架任选一辆废车，按住空格，液压机把它压成铁饼。",
+      "thumb": "thumbs/hydraulic-crusher.jpg",
+      "date": "2026-09-01",
+      "models": [
+        "gpt-5.6-sol"
+      ],
+      "date_source": "文件或项目目录的创建时间",
+      "model_source": "Codex 会话记录中的模型字段（按工作目录和日期对应）"
+    },
+    {
+      "slug": "crash-lab",
+      "href": "crash-lab.html",
+      "title": "废车撞击实验室",
+      "summary": "挑一辆废车，踩油门冲向 17 关障碍，速度越快，变形和飞散的零件越多。",
+      "thumb": "thumbs/crash-lab.jpg",
+      "date": "2026-08-24",
+      "models": [
+        "gpt-5.6-sol"
+      ],
+      "date_source": "文件或项目目录的创建时间",
+      "model_source": "Codex 会话记录中的模型字段（按工作目录和日期对应）"
+    },
+    {
+      "slug": "big-bang",
+      "href": "big-bang.html",
+      "title": "啾啾的宇宙大爆炸",
+      "summary": "在宇宙、山丘、恐龙、城市四个时代之间切换，点中目标就引爆，攒满能量放超级爆破。",
+      "thumb": "thumbs/big-bang.jpg",
+      "date": "2026-05-30",
+      "models": [
+        "Claude Code（模型待补充）",
+        "gpt-5.6-sol"
+      ],
+      "date_source": "最早版本文件的创建时间",
+      "model_source": "初版用 Claude Code 编写，具体模型没有日志可查；之后的升级来自 Codex 会话记录的模型字段"
+    }
+  ]
+}
