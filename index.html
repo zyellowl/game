@@ -46,10 +46,17 @@
 <p class="lede">啾啾做的网页小游戏。点一个，直接在浏览器里玩。每个游戏都写了开发日期和用到的模型。</p>
 <ul class="games" id="games">
   <li class="game">
+    <a class="shot" href="cliff-jump/"><img src="thumbs/cliff-jump.jpg" alt="汽车跳崖大赛" width="640" height="400" loading="lazy"></a>
+    <h2><a href="cliff-jump/">汽车跳崖大赛</a></h2>
+    <p class="meta">开发日期：2026-11-28 · 模型：gpt-6.2-astra</p>
+    <p>在云顶断崖选一辆跑车，按住空格蓄力冲出跳台，空中翻滚，看谁飞得更远。谷底落差 280 米。</p>
+    <a class="play" href="cliff-jump/">开始玩 →</a>
+  </li>
+  <li class="game">
     <a class="shot" href="cars/"><img src="thumbs/cars.jpg" alt="赛车总动员" width="640" height="400" loading="lazy"></a>
     <h2><a href="cars/">赛车总动员</a></h2>
-    <p class="meta">开发日期：2026-11-20 · 模型：gpt-6.2-astra</p>
-    <p>3D 赛车大奖赛：在车库里挑车，选水果水道或日落弯道开跑，把对手撞飞，冲过终点。</p>
+    <p class="meta">开发日期：2026-11-20 · 最近更新：2026-11-21 · 模型：gpt-6.2-astra</p>
+    <p>3D 赛车大奖赛：在车库里挑车，选水果水道或日落弯道开跑，把对手撞飞，冲过终点，还能从河边出口开出去。</p>
     <a class="play" href="cars/">开始玩 →</a>
   </li>
   <li class="game">
@@ -116,7 +123,7 @@
       var models = (g.models && g.models.length) ? g.models.join("、") : "待补充";
       return '<li class="game"><a class="shot" href="' + esc(g.href) + '"><img src="' + esc(g.thumb) + '" alt="' + esc(g.title) + '" width="640" height="400" loading="lazy"></a>' +
         '<h2><a href="' + esc(g.href) + '">' + esc(g.title) + '</a></h2>' +
-        '<p class="meta">开发日期：' + esc(g.date || "待补充") + ' · 模型：' + esc(models) + '</p>' +
+        '<p class="meta">开发日期：' + esc(g.date || "待补充") + (g.updated && g.updated !== g.date ? " · 最近更新：" + esc(g.updated) : "") + ' · 模型：' + esc(models) + '</p>' +
         '<p>' + esc(g.summary) + '</p><a class="play" href="' + esc(g.href) + '">开始玩 →</a></li>';
     }).join("");
   }).catch(function () {});

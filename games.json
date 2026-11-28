@@ -1,18 +1,33 @@
 {
-  "note": "游戏列表数据，index.html 运行时读取。date：开发日期；models：开发时用的模型，查不到写“模型待补充”。",
+  "note": "游戏列表数据，index.html 运行时读取。date：首次开发日期；updated：之后有过更新时的最近更新日期；models：开发时用的模型，查不到写“模型待补充”。",
   "games": [
+    {
+      "slug": "cliff-jump",
+      "href": "cliff-jump/",
+      "title": "汽车跳崖大赛",
+      "summary": "在云顶断崖选一辆跑车，按住空格蓄力冲出跳台，空中翻滚，看谁飞得更远。谷底落差 280 米。",
+      "thumb": "thumbs/cliff-jump.jpg",
+      "date": "2026-11-28",
+      "models": [
+        "gpt-6.2-astra"
+      ],
+      "date_source": "汽车跳崖大赛.html 的文件创建时间",
+      "model_source": "Codex 会话记录中的模型字段（2026-11-28 10:07，cwd 为 jojoo 项目目录）"
+    },
     {
       "slug": "cars",
       "href": "cars/",
       "title": "赛车总动员",
-      "summary": "3D 赛车大奖赛：在车库里挑车，选水果水道或日落弯道开跑，把对手撞飞，冲过终点。",
+      "summary": "3D 赛车大奖赛：在车库里挑车，选水果水道或日落弯道开跑，把对手撞飞，冲过终点，还能从河边出口开出去。",
       "thumb": "thumbs/cars.jpg",
       "date": "2026-11-20",
       "models": [
         "gpt-6.2-astra"
       ],
       "date_source": "文件或项目目录的创建时间",
-      "model_source": "Codex 会话记录中的模型字段（按工作目录和日期对应）"
+      "model_source": "Codex 会话记录中的模型字段（按工作目录和日期对应）",
+      "updated": "2026-11-21",
+      "updated_source": "源文件与 max-grid-racing 的修改时间；同一 Codex 会话继续改用 gpt-6.2-astra"
     },
     {
       "slug": "playground",
