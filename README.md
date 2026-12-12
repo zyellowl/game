@@ -1,43 +1,43 @@
-# 啾啾的游戏 · JoJo's Games
+# 啾啾游戏厅
 
-啾啾做的网页小游戏，纯 HTML/Canvas，不需要构建，打开就能玩。
+[打开游戏厅](https://jojoo.cc/game/)
 
-在线玩：<https://jojoo.cc/game/>
+爸爸和啾啾一起设计的网页游戏。首页可以按竞速、冒险、探索和实验室筛选，点击卡片里的爱心可以收藏。最近玩过、收藏和成绩保存在本机浏览器。页面底部的「玩法与开发记录」保留初版日期和已知的原作模型。
 
-| 游戏 | 文件 |
+| 游戏 | 操作 |
 | --- | --- |
-| 啾啾的宇宙大爆炸 | [`big-bang.html`](big-bang.html) |
-| 火龙果奇妙压缩机 | [`dragonfruit-compressor.html`](dragonfruit-compressor.html) |
-| 废车撞击实验室 | [`crash-lab.html`](crash-lab.html) |
-| 液压压车厂 | [`hydraulic-crusher.html`](hydraulic-crusher.html) |
-| 啾啾奇想乐园 | [`playground.html`](playground.html) |
-| 纸车车大冒险 | [`paper-car/index.html`](paper-car/index.html) |
-| 小鼹鼠的汽车城 | [`mole-city/index.html`](mole-city/index.html) |
-| 赛车总动员 | [`cars/index.html`](cars/index.html) |
-| 汽车跳崖大赛 | [`cliff-jump/index.html`](cliff-jump/index.html) |
-| 山谷拖吊队 | [`tow-truck/index.html`](tow-truck/index.html) |
-| 海盗湾历险记 | [`pirate-story/index.html`](pirate-story/index.html) |
-| 海盗湾玩具车队 | [`pirate-toy-cars/index.html`](pirate-toy-cars/index.html) |
+| [啾啾大奖赛](cars/) | 选车和赛道，按住空格加速，左右变道，C 切换镜头。也有[轻量版](cars/lite.html) |
+| [汽车跳崖大赛](cliff-jump/) | 蓄力后松开，冲出跳台，可切换实景与绘本 |
+| [山谷拖吊队](tow-truck/) | 放钩、起吊、行驶，选择修理厂或断崖 |
+| [海盗湾历险记](pirate-story/) | 按步骤寻宝、跳到指定章节或自动播放 |
+| [海盗湾玩具车队](pirate-toy-cars/) | 点选玩具车或用数字键切换，空格发车 |
+| [啾啾奇想乐园](playground.html) | 切换拖车、车队、压扁、挖宝和魔法树五种玩法 |
+| [纸车车大冒险](paper-car/) | 换车道，接住五只小鸭 |
+| [小鼹鼠的汽车城](mole-city/) | 推木塞、点动物、摇大树 |
+| [火龙果奇妙压缩机](dragonfruit-compressor.html) | 在六种场景里选择物件，按住启动 |
+| [液压压车厂](hydraulic-crusher.html) | 按住压车，松手暂停，试完七种车辆 |
+| [废车撞击实验室](crash-lab.html) | 调整油门和刹车，按目标时速闯 17 关 |
+| [啾啾的宇宙大爆炸](big-bang.html) | 切换时代，点目标积攒能量 |
+| [飞吧，小赛车！](flying-racer/) | 点按起跳或向上甩车 |
+| [河岸动物探险](river-animals/) | 按住一起走，松开观察动物 |
 
-## 目录
+## 运行和更新
 
-- `index.html`：游戏列表页（样式沿用 jojoo.cc 主站的 `/styles.css`），卡片内容从 `games.json` 读取。
-- `games.json`：每个游戏的标题、简介、缩略图、开发日期、最近更新日期和所用模型。加游戏或改信息只改这个文件；查不到的模型写“待补充”。
-- `assets/`：游戏用到的图片、脚本、旁白音频（`narration/`）和汽车宝藏图片（`cars-treasures/`）。各游戏用相对路径 `assets/...` 引用，不要单独移动。
-- `thumbs/`：列表页缩略图，由 `assets/` 里的图片缩小而来；纸车车用的是游戏截图。
-- `paper-car/`：纸车车大冒险是单文件游戏，`src/` 是生成它的源码（`build.py` 依赖另一个动画项目，在本仓库里不能直接重新构建）。
-- `mole-city/`、`cars/`、`cliff-jump/`、`tow-truck/`、`pirate-story/`、`pirate-toy-cars/`：小鼹鼠的汽车城、赛车总动员、汽车跳崖大赛、山谷拖吊队、海盗湾历险记、海盗湾玩具车队，都是自带全部素材的单文件构建产物，缩略图是游戏截图。
-- `scripts/`：生成旁白语音的脚本（edge-tts）。
-
-## 本地运行
+仓库为静态站点，直接从根目录启动本地服务器即可。游戏页面自带绘制逻辑和所需素材，语音合成受设备语言包影响。3D 版需要 WebGL 2，无法启用图形加速时可以进入轻量版。
 
 ```sh
-python3 -m http.server 8000
-# 打开 http://localhost:8000/
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-列表页引用的是主站的 `/styles.css`，本地打开时样式会简化；游戏本身不受影响。
+编辑游戏信息时，更新 games.json 和 art 目录中的缩略图，然后执行以下命令。首页生成器将游戏卡片写进 HTML，首屏无须再请求目录数据。
 
-## 版权
+```sh
+node scripts/build-arcade.mjs
+node scripts/check-arcade.mjs
+```
 
-“啾啾奇想乐园”“小鼹鼠的汽车城”“赛车总动员”里的汽车角色来自《赛车总动员》© Disney/Pixar，仅作家庭非商业用途。奇想乐园的角色图片来源见 `assets/cars-treasures/sources.json`；赛车总动员的 3D 车模（Car Concept，CC BY 4.0）、天空贴图（Poly Haven，CC0）和 three.js（MIT）的署名见游戏内致谢。
+## 素材与版本
+
+新版使用原创车队和游戏实机画面缩略图。三张精选插画为图像工具生成的封面美术。赛车中 Car Concept（Eric Chadwick，Darmstadt Graphics Group GmbH，CC BY 4.0）经过减面、比例调整、部件重组及重新涂装，天空采用 Greg Zaal 的 Kloppenheim 06（Poly Haven，CC0）。完整来源和 three.js、fflate 许可见比赛玩法的「素材署名」。
+
+原有 assets、thumbs 和 paper-car/src 中的历史文件供旧版本参考，当前游戏厅不再读取这些目录。历史版本中涉及的电影角色及原图权利归原作者所有。请勿把历史素材作为新版资源打包分发。
