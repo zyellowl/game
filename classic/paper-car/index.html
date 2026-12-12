@@ -1,0 +1,1530 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5ecd5">
+<title>纸车车大冒险</title>
+<style>
+:root {
+  color-scheme: light;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color: #24473e;
+  background: #f6edd8;
+  --ink: #24473e;
+  --muted: #5a6d5c;
+  --paper: #fff8e7;
+  --line: #dfd0ab;
+  --green: #286653;
+  --amber: #ffd36d;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: clamp(12px,3vh,30px) max(12px,env(safe-area-inset-right)) 18px max(12px,env(safe-area-inset-left));
+  background: radial-gradient(ellipse at 18% 0%,#fff7e4 0%,#f7eed7 59%,#efe1bd 100%);
+}
+button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button:disabled { cursor: default; opacity: .55; }
+button:focus-visible { outline: 3px solid #bd6745; outline-offset: 4px; }
+[hidden] { display: none !important; }
+.shell { max-width: min(1080px, calc((100dvh - 194px) * 16 / 9)); min-width: min(100%, 640px); margin-inline: auto; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 2px 14px; }
+.brand { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
+.brand svg { width: 40px; height: 40px; flex-shrink: 0; }
+h1 { font-size: clamp(21px, 3vw, 31px); letter-spacing: .025em; line-height: 1.2; margin: 0; }
+.tools { display: flex; flex-wrap: nowrap; gap: 8px; }
+.tool {
+  min-height: 42px; display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--line); border-radius: 12px; background: #fff9e8;
+  color: var(--ink); font-size: 13px; padding: 7px 10px; font-weight: 650;
+}
+.tool:hover:not(:disabled) { background: #fff2ce; }
+.tool svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.frame {
+  background: var(--paper); border: 1px solid #dfcca3; border-radius: 25px;
+  padding: 9px; box-shadow: 0 6px 0 #dcceaa, 0 17px 35px #73583620;
+}
+.stage { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 17px; isolation: isolate; background: #b1e1e2; }
+canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.hud { position: absolute; z-index: 1; inset: 12px 12px auto; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; pointer-events: none; }
+.hud > div {
+  background: #fff7e2; border: 1px solid #d8c89c; border-radius: 12px; padding: 7px 11px;
+  box-shadow: 0 3px 0 #72675538; display: flex; align-items: center; gap: 7px;
+  font-size: 14px; font-weight: 750;
+}
+.hud svg { display: block; width: 25px; height: 22px; flex: none; }
+.hud .lives { gap: 3px; }
+.heart { color: #de765c; width: 21px !important; }
+.heart.spent { color: #d8c9ad; }
+.notice {
+  position: absolute; z-index: 2; left: 50%; top: 13px; transform: translateX(-50%);
+  text-align: center; background: #fff4cd; color: #66492e; border: 1px solid #dfb563;
+  border-radius: 8px; font-size: clamp(12px, 2vw, 17px); font-weight: 800;
+  padding: 7px 12px; box-shadow: 0 2px 0 #94714c39; width: max-content; max-width: 80%; pointer-events: none;
+}
+.stage.wave .notice { background: #ffd477; }
+.screen { z-index: 3; position: absolute; inset: 0; display: grid; align-items: center; justify-items: start; padding: clamp(13px,4vw,52px); background: linear-gradient(90deg,#eee1b651 0%,transparent 60%); }
+.screen.center { justify-items: center; background: #263c353b; }
+.panel {
+  position: relative; pointer-events: auto; width: min(375px,56%); background: #fff5dc;
+  border: 1px solid #e5c88d; border-radius: 18px 17px 19px 13px;
+  box-shadow: 0 4px 0 #ba8b4c77, 0 12px 26px #4f3e3b30; padding: clamp(15px,2.65vw,34px);
+  transform: rotate(-1.5deg);
+}
+.panel::before {
+  content: ""; position: absolute; top: -7px; width: 54px; height: 15px; left: calc(50% - 27px);
+  background: #f3ce7fca; transform: rotate(4deg); clip-path: polygon(0 5%,98% 0,100% 100%,1% 92%,5% 72%,0 54%,4% 26%);
+}
+.center .panel { width: min(350px, 84%); text-align: center; transform: none; }
+.panel h2 {
+  font-family: "PingFang SC","Microsoft YaHei",system-ui,sans-serif; margin: 0 0 .43em;
+  font-size: clamp(27px, 4.2vw, 52px); line-height: 1.1; letter-spacing: -.048em;
+  font-weight: 900; color: var(--ink);
+}
+.center .panel h2 { font-size: clamp(24px,3.6vw,42px); }
+.panel p { margin: 0 0 1.05em; font-size: clamp(13px,1.6vw,17px); line-height: 1.5; color: #516551; font-weight: 650; }
+.primary {
+  min-height: 49px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  padding: 8px 16px; border: 1px solid #234d3f; color: #fff8e1;
+  background: var(--green); font-weight: 850; font-size: clamp(15px,2vw,20px); box-shadow: 0 4px 0 #184739;
+}
+.primary:hover { background: #327b64; }
+.primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #184739; }
+.primary svg { width: 17px; height: 17px; fill: currentColor; }
+
+.drive-pad { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin: 13px 2px 3px; }
+.drive-pad button {
+  justify-self: stretch; min-height: 48px; display: flex; justify-content: center; align-items: center; gap: 7px;
+  background: #f0e7ca; border: 1px solid #d8c498; color: var(--ink); border-radius: 12px;
+  font-size: 15px; font-weight: 850; outline-offset: 2px; user-select: none;
+}
+.drive-pad button:hover:not(:disabled), .drive-pad button:active:not(:disabled) { background: #ffe5a1; }
+.drive-pad button:active:not(:disabled), .drive-pad button.pressed { box-shadow: inset 0 2px 0 #b7a57550; background: #ffe5a1; }
+.arrow { font-size: 22px; line-height: 1; }
+.control-tip { color: var(--muted); font-size: 13px; font-weight: 610; text-align: center; white-space: nowrap; }
+@media (max-width: 680px) {
+  body { padding-top: 10px; }
+  .bar { margin-bottom: 9px; }
+  .brand { gap: 4px; }
+  .brand svg { width: 33px; height: 33px; }
+  .tool { padding-inline: 8px; min-height: 39px; gap: 4px; }
+  .tools { gap: 5px; }
+  .tool svg { width: 14px; height: 14px; }
+  .frame { padding: 6px; border-radius: 19px; }
+  .stage { border-radius: 13px; aspect-ratio: 4 / 3; }
+  .screen { align-items: end; padding: 14px; background: linear-gradient(0deg,#e5dcb36b 0%,transparent 56%); }
+  .screen.center { align-items: center; }
+  .panel { width: min(340px,76%); padding: 13px 15px 15px; }
+  .panel h2 { margin-bottom: .22em; }
+  .panel p { margin-bottom: .62em; }
+  .primary { min-height: 39px; }
+  .hud { inset: 8px 8px auto; }
+  .hud > div { padding: 5px 8px; font-size: 12px; gap: 4px; }
+  .hud svg { width: 19px; height: 18px; }
+  .heart { width: 15px !important; }
+  .notice { top: 43px; padding-block: 4px; }
+  .drive-pad { gap: 8px; margin-top: 10px; }
+  .drive-pad button { min-height: 45px; font-size: 14px; }
+  .control-tip { display: none; }
+  .drive-pad { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 370px) {
+  .tool { padding-inline: 6px; }
+  .tool svg { display: none; }
+  .panel { width: 82%; }
+}
+@media (prefers-reduced-motion: reduce) { .panel { transform: none; } }
+</style>
+<link rel="icon" href="../../art/jojo.svg">
+</head>
+<body>
+<main class="shell">
+  <header class="bar">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#e2ae51" d="m21 3 5 11 12 2-9 8 2 12-10-6-11 6 2-11-9-8 12-2z" transform="translate(0 2)"/><path fill="#ffcf62" stroke="#fff1b9" stroke-width="1.5" stroke-linejoin="round" d="m21 3 5 11 12 2-9 8 2 12-10-6-11 6 2-11-9-8 12-2z"/><path fill="#eda84a" d="m21 3 1 17 4-6 12 2-16 4 9 16-10-6 1-10-12 16 2-11 10-5-19-3 12-2 7 5z"/><circle cx="18" cy="20" r="1.3" fill="#635043"/><circle cx="24" cy="20" r="1.3" fill="#635043"/></svg>
+      <h1>纸车车大冒险</h1>
+    </div>
+    <div class="tools">
+      <button type="button" class="tool" id="sound" aria-label="关闭声音" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path id="sound-waves" d="M15 8a6 6 0 0 1 0 8m2.5-10a9 9 0 0 1 0 12"/></svg><span id="sound-label">声音</span>
+      </button>
+      <button type="button" class="tool" id="pause" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path id="pause-icon" d="M9 5v14M15 5v14"/></svg><span id="pause-label">暂停</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="frame" aria-label="游戏区域">
+    <div class="stage" id="stage">
+      <canvas id="world" width="1280" height="720" aria-label="纸车在三车道上接小鸭子和躲开落星"></canvas>
+      <div class="hud" id="hud" hidden>
+        <div>
+          <svg viewBox="0 0 36 31" aria-hidden="true"><path fill="#f2b849" d="M1 15c2 3 5 4 8 3 0-8 4-13 11-13 6 0 9 4 9 9l6 2-5 4c0 8-6 10-14 10C7 30 3 26 1 15z"/><path fill="#ffdc73" d="M1 14c5 5 8 4 10 2 0-7 3-12 10-12 6 0 9 4 9 9l5 2-6 4c0 7-6 9-13 9C7 28 3 24 1 14z"/><path fill="#ee9a4f" d="m29 13 6 2-6 4-3-2z"/><circle cx="24" cy="11" r="1.8" fill="#453e4c"/></svg>
+          <span id="duck-score" aria-live="polite">0 / 5</span>
+        </div>
+        <div class="lives" id="lives" aria-label="剩余 3 张纸车">
+          <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 22 2.4 12.6C-3.1 6.7 6.7.2 12 6.5c5.3-6.3 15.1.2 9.6 6.1z"/></svg>
+          <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 22 2.4 12.6C-3.1 6.7 6.7.2 12 6.5c5.3-6.3 15.1.2 9.6 6.1z"/></svg>
+          <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 22 2.4 12.6C-3.1 6.7 6.7.2 12 6.5c5.3-6.3 15.1.2 9.6 6.1z"/></svg>
+        </div>
+      </div>
+      <div class="notice" id="notice" role="status" hidden></div>
+      <div class="screen" id="screen">
+        <section class="panel">
+          <h2 id="screen-title">快来接小鸭！</h2>
+          <p id="screen-text">换车道，接到 5 只小鸭。留心落下的星星和停着的车。</p>
+          <button type="button" class="primary" id="action"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.9a1.2 1.2 0 0 0-1.8 1v14.2a1.2 1.2 0 0 0 1.8 1l12-7.1a1.2 1.2 0 0 0 0-2z"/></svg><span id="action-label">开始开车</span></button>
+        </section>
+      </div>
+    </div>
+    <div class="drive-pad">
+      <button type="button" id="lane-up" aria-label="往上换车道" disabled><span class="arrow" aria-hidden="true">↑</span> 往上</button>
+      <div class="control-tip">按 ↑ ↓ 或点击车道</div>
+      <button type="button" id="lane-down" aria-label="往下换车道" disabled><span class="arrow" aria-hidden="true">↓</span> 往下</button>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  "use strict";
+
+  const canvas = document.querySelector("#world");
+  const ctx = canvas.getContext("2d");
+  const W = 1280;
+  const H = 720;
+  const TAU = 2 * Math.PI;
+  const FONT = 'system-ui, sans-serif';
+  const INK = "#3a3748";
+  const SKY = "#b1e1e2";
+  const ROAD = "#656176";
+  const ORANGE = "#ec6948";
+  const GOLD = "#ffc746";
+  const IMPACT = 5.8;
+  const CAR_X = 659;
+  const CAR_Y = 468;
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const smooth = (x) => clamp(x) ** 2 * (3 - 2 * clamp(x));
+  const easeOut = (x) => 1 - (1 - clamp(x)) ** 2;
+  const between = (t, a, b) => clamp((t - a) / (b - a));
+  const hash = (n) => {
+    const value = Math.sin(n * 12.9898 + 8.13) * 43758.5453;
+    return value - Math.floor(value);
+  };
+
+  function shape(points, fill, stroke, weight = 1) {
+    ctx.beginPath();
+    points.forEach(([x, y], index) => index ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+    if (stroke) {
+      ctx.strokeStyle = stroke;
+      ctx.lineJoin = "round";
+      ctx.lineWidth = weight;
+      ctx.stroke();
+    }
+  }
+
+  function path(commands, fill, stroke, weight = 1) {
+    const p = new Path2D(commands);
+    if (fill) {
+      ctx.fillStyle = fill;
+      ctx.fill(p);
+    }
+    if (stroke) {
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = weight;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.stroke(p);
+    }
+  }
+
+  function oval(x, y, rx, ry, color, angle = 0) {
+    ctx.beginPath();
+    ctx.ellipse(x, y, rx, ry, angle, 0, TAU);
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+
+  function rect(x, y, w, h, radius, color) {
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, radius);
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+
+  function shade(hex, delta) {
+    const channels = hex.slice(1).match(/../g).map((channel) => {
+      const value = parseInt(channel, 16) + delta;
+      return Math.max(0, Math.min(255, value)).toString(16).padStart(2, "0");
+    });
+    return "#" + channels.join("");
+  }
+
+  function grainLayer() {
+    const tile = document.createElement("canvas");
+    tile.width = tile.height = 360;
+    const local = tile.getContext("2d");
+    const pixels = local.createImageData(360, 360);
+    let seed = 18781;
+    for (let i = 0; i < pixels.data.length; i += 4) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const brightness = seed >>> 24;
+      const tone = brightness > 140 ? 255 : 34;
+      pixels.data.set([tone, tone, tone, Math.abs(brightness - 140) * 0.26], i);
+    }
+    local.putImageData(pixels, 0, 0);
+    local.lineWidth = 0.65;
+    for (let i = 0; i < 950; i++) {
+      const x = hash(i + 201) * 360;
+      const y = hash(i + 15) * 360;
+      local.strokeStyle = i % 3 ? "rgba(255,252,221,0.13)" : "rgba(57,48,59,0.11)";
+      local.beginPath();
+      local.moveTo(x, y);
+      local.lineTo(x + 1 + hash(i + 2000) * 3.2, y + (hash(i + 912) - 0.45) * 4);
+      local.stroke();
+    }
+    return ctx.createPattern(tile, "repeat");
+  }
+  const grain = grainLayer();
+
+  function cloud(x, y, s) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(s, s);
+    const contour = "M-93 22 Q-101 -2 -73 -14 Q-63 -43 -29 -41 Q-10 -76 23 -51 Q53 -51 62 -21 Q100 -19 103 13 Q104 25 88 27 L-79 30 Q-89 29 -93 22Z";
+    ctx.translate(3, 5);
+    path(contour, "#83bbbf");
+    ctx.translate(-3, -5);
+    path(contour, "#fff6dc");
+    path("M-85 16 Q-76 22 -61 22 L86 20", null, "#e9ddc4", 2);
+    ctx.restore();
+  }
+
+  function pine(x, y, s, palette) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(s, s);
+    const outline = [[0, -110],[-20,-75],[-13,-75],[-35,-42],[-24,-42],[-49,-11],
+      [-7,-11],[-7,0],[8,0],[8,-11],[48,-11],[23,-42],[35,-42],[13,-75],[21,-75]];
+    ctx.translate(4, 5);
+    shape(outline, palette[2]);
+    ctx.translate(-4, -5);
+    shape(outline, palette[0]);
+    shape([[0,-110],[0,-11],[48,-11],[23,-42],[35,-42],[13,-75],[21,-75]], palette[1]);
+    path("M0 -105 L0 -12", null, "rgba(255,255,222,0.37)", 1.3);
+    rect(-7, -10, 15, 11, 1, "#926757");
+    ctx.restore();
+  }
+
+  function house(x, y, s, paint, roof) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(s, s);
+    shape([[-50,0],[50,0],[60,-9],[-40,-9]], "#6f9c71");
+    shape([[36,0],[59,-12],[59,-73],[36,-81]], shade(paint, -38));
+    shape([[-41,0],[36,0],[36,-73],[-41,-73]], paint);
+    shape([[-52,-71],[-7,-116],[46,-72]], roof, shade(roof, 35), 1.2);
+    shape([[-7,-116],[16,-125],[65,-78],[46,-72]], shade(roof, -28));
+    rect(-9,-32,19,32,3,"#6b5d6b");
+    for (const offset of [-31, 16]) {
+      rect(offset,-62,13,19,3,"#577c83");
+      rect(offset + 5,-62,2,19,0,"#fff1d2");
+      rect(offset,-54,13,2,0,"#fff1d2");
+    }
+    ctx.restore();
+  }
+
+  function flower(x, y, scale, color, lean = 0) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    ctx.rotate(lean);
+    path("M0 0 Q-2 -12 1 -27", null, "#517d61", 2.7);
+    shape([[0,-9],[-12,-16],[-11,-8]], "#72a56a");
+    shape([[0,-13],[11,-20],[10,-13]], "#42795d");
+    for (let i = 0; i < 5; i++) {
+      const angle = i * TAU / 5;
+      oval(1 + Math.sin(angle) * 4, -29 + Math.cos(angle) * 4, 3.8, 3.9, color);
+    }
+    oval(1,-29,3.0,3.0,"#ecad43");
+    ctx.restore();
+  }
+
+  function backdrop(time) {
+    rect(-1100,-1000,3480,2000,0,SKY);
+    oval(1090,112,89,89,"#8dc3bf");
+    oval(1086,107,89,89,"#f9df92");
+    oval(1086,107,80,80,"#fce9ac");
+    cloud(120 + time * 2.6, 132, 1.04);
+    cloud(468 + time * 3.3, 92, 0.62);
+    cloud(842 + time * 1.8, 147, 0.76);
+    cloud(1285 + time * 2, 95, 0.64);
+    path("M-900 280 Q-273 226 -28 257 Q159 109 355 247 Q507 131 675 234 Q874 145 1055 225 Q1271 155 1567 248 L2200 295 L2200 757 L-900 757 Z", "#72a8a1");
+    path("M-900 301 Q-277 310 -77 294 Q121 188 304 260 Q477 228 602 279 Q784 194 952 269 Q1093 182 1280 258 Q1518 214 1690 304 L2200 317 L2200 757 L-900 757 Z", "#a9c580");
+    path("M-900 301 Q-277 310 -77 294 Q121 188 304 260 Q477 228 602 279 Q784 194 952 269 Q1093 182 1280 258 Q1518 214 1690 304 L2200 317", null, "#c4d597", 2);
+    house(176,328,0.85,"#f5d18a","#c87361");
+    house(246,324,0.57,"#f7ae8b","#a35c60");
+    house(994,326,0.55,"#ffe7b9","#a96b79");
+    house(1063,328,0.75,"#fad687","#597f79");
+    house(1132,330,0.6,"#f2ba85","#b17076");
+    for (const [x, y, s, light] of [[-32,337,1.1,0],[47,326,.75,1],[111,335,.78,0],
+      [324,332,.63,1],[365,327,.52,0],[782,319,.66,0],[865,327,.98,1],[909,334,.66,0],
+      [1184,332,.75,1],[1244,337,1.18,0],[1310,342,.72,1]]) {
+      pine(x,y,s,light ? ["#78a475","#64916b","#598469"] : ["#5e916e","#4d7b65","#4d7963"]);
+    }
+    path("M-1100 334 Q360 324 652 329 Q1095 318 2380 335 L2380 970 L-1100 970Z", "#c0d088");
+    path("M-1100 372 Q280 353 655 348 Q1182 352 2380 356 L2380 528 Q1298 549 655 530 Q67 547 -1100 530Z", "#628771");
+    path("M-1100 359 Q280 348 655 342 Q1182 346 2380 351 L2380 522 Q1298 543 655 523 Q67 540 -1100 525Z", "#f5d8a4");
+    path("M-1100 365 Q280 354 655 349 Q1182 353 2380 358 L2380 514 Q1298 535 655 515 Q67 531 -1100 517Z", ROAD);
+    path("M-1100 392 Q280 381 655 377 Q1182 380 2380 381", null,"#8c8491",1.6);
+    path("M-1100 488 Q280 494 655 487 Q1182 490 2380 489", null,"#8f8693",1.9);
+    for (let x = -960; x < 2240; x += 92) {
+      rect(x, 427 + 2 * Math.sin(x / 132), 43, 5, 1, "#e9cf9f");
+    }
+    path("M-1100 566 Q211 532 606 588 T2380 547 L2380 1020 L-1100 1020Z", "#a7bd7a");
+    path("M-1100 655 Q66 700 410 635 Q827 581 1192 662 Q1520 720 2380 608 L2380 1020 L-1100 1020Z", "#8dac73");
+    path("M914 622 Q1007 583 1161 622 Q1234 662 1107 695 Q1006 711 902 675 Q857 646 914 622Z", "#789f77");
+    path("M916 615 Q1005 579 1161 618 Q1232 655 1103 688 Q1002 704 903 670 Q862 640 916 615Z", "#79bbbc");
+    path("M931 629 Q994 611 1048 617 M947 658 Q1001 669 1052 657 M1104 637 Q1132 634 1152 640", null,"#bce0d2",3);
+    for (let i = 0; i < 44; i++) {
+      const x = -125 + hash(i + 40) * 1580;
+      const y = 551 + hash(i + 98) * 220;
+      if (x > 860 && y > 609 && y < 702) continue;
+      const colors = ["#fff5d0","#ee8d79","#fadc77"];
+      flower(x,y,0.61 + (y - 551) / 270,colors[i % 3],Math.sin(time * 1.5 + i) * .12);
+    }
+    pine(32,720,1.55,["#537e62","#3c6b58","#547e5e"]);
+    pine(1258,722,1.69,["#598667","#42755e","#527860"]);
+  }
+
+  function wheel(x, y, r, spin, hub = "#e6c393") {
+    oval(x + 1, y + 1, r + 1.7, r + 1.1, "#2d2d3b");
+    oval(x, y, r, r, "#484252");
+    oval(x, y, r * .66, r * .66, "#b18b72");
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(spin);
+    oval(0,0,r * .50,r * .50,hub);
+    for (let i = 0; i < 4; i++) {
+      ctx.rotate(TAU / 4);
+      rect(-r*.065, -r*.47, r*.13, r*.29, r*.04, "#9a7969");
+    }
+    oval(0,0,r*.125,r*.125,"#fff3cb");
+    ctx.restore();
+  }
+
+  function car(x, y, s, type, color, drive, direction = 1, brake = false) {
+    const main = type === "paper";
+    const bus = type === "bus";
+    const truck = type === "truck";
+    const van = type === "van";
+    const police = type === "police";
+    const race = type === "race";
+    const taxi = type === "taxi";
+    const light = shade(color, 42);
+    const dark = shade(color, -43);
+    const edge = shade(color, 71);
+    const width = bus || truck ? 288 : van ? 242 : 228;
+    const half = width / 2;
+    const backWheel = -half + 53;
+    const frontWheel = half - 37;
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.scale(s * direction,s);
+    oval(12,0,(width + 14)/2,13,"rgba(34,31,50,.30)",-.015);
+    const bounce = Math.sin(drive * .23) * (main ? 1.6 : .9);
+    ctx.translate(0,bounce);
+    const side = [[-half,-28],[-half-5,-54],[-half+5,-73],[half-28,-77],[half+13,-56],[half+15,-35],[half+4,-22],[-half+5,-22]];
+    const deck = [[-half+5,-73],[-half-24,-88],[half-52,-91],[half-28,-77]];
+    const nose = [[half-28,-77],[half-52,-91],[half-9,-76],[half+13,-56]];
+    const front = [[half-28,-77],[half+13,-56],[half+15,-35],[half+4,-22],[half-24,-27]];
+    wheel(-half + 37,-30,18,drive * .13);
+    shape(deck,dark,edge,1.4);
+    shape(nose,light,edge,1.25);
+    shape(side,color,edge,1.5);
+    shape(front,dark,edge,1.1);
+    if (main) {
+      shape([[-94,-74],[-75,-116],[27,-124],[73,-79]],light,edge,1.6);
+      shape([[-75,-116],[-103,-137],[-3,-141],[27,-124]],"#ffa179","#ffd4a1",1.4);
+      shape([[27,-124],[-3,-141],[38,-133],[73,-79]],"#df5e42","#ffa578",1.6);
+      shape([[-82,-78],[-66,-107],[-25,-109],[-28,-81]],"#82b4b3","#ffdbb5",2);
+      shape([[-21,-81],[-20,-109],[24,-112],[60,-80]],"#7aa3a1","#ffdbb5",2);
+      shape([[30,-118],[-2,-136],[23,-129],[59,-86]],"#a8cbbe","#deeee0",1.1);
+      path("M-57 -105 L-72 -80 M2 -109 L-11 -83 M15 -109 L3 -84", null,"#aed4c7",2);
+      shape([[-111,-47],[-38,-63],[22,-54],[68,-45],[98,-49],[83,-35],[-102,-32]],"#db5038");
+      shape([[-105,-42],[-31,-69],[15,-63],[76,-43],[89,-51],[95,-40],[54,-33],[-100,-34]],"#ffe2a7");
+      path("M-24 -77 L-27 -24 M66 -76 L66 -64 M-22 -68 L-12 -68", null,"#a93f35",1.9);
+      path("M-104 -48 L-95 -61 L-92 -69 M71 -62 L91 -54",null,"#ffad88",1.5);
+    } else if (truck) {
+      shape([[-half-7,-57],[-half-7,-126],[33,-127],[33,-58]],color,edge,1.6);
+      shape([[-half-7,-126],[-half-24,-143],[14,-143],[33,-127]],light,edge,1.4);
+      shape([[33,-58],[33,-98],[86,-97],[110,-70],[110,-49]],light,edge,1.2);
+      shape([[71,-91],[87,-91],[106,-71],[70,-73]],"#a7cbc7",edge,1.0);
+      for (let i=0; i<9; i++) rect(-half+1+i*18,-120,2.5,55,1,dark);
+    } else if (bus || van) {
+      const roof = bus ? -121 : -113;
+      shape([[-half+5,-69],[-half+5,roof+4],[-half+20,roof],[half-38,roof],[half-14,-69]],light,edge,1.25);
+      shape([[-half+20,roof],[-half+4,roof-17],[half-59,roof-20],[half-38,roof]],edge,light,1.25);
+      const count = bus ? 5 : 3;
+      for (let i=0; i<count; i++) rect(-half+16+i*40,roof+10,34,25,4,"#7fa9ad");
+      shape([[half-55,roof+10],[half-38,roof+10],[half-22,-73],[half-55,-73]],"#99bdbe",edge,1.3);
+      rect(-half+2,-59,width-26,8,2,dark);
+      if (bus) path("M91 -72 L91 -31 M75 -72 L75 -34",null,dark,1.4);
+    } else {
+      const roof = race ? -102 : -109;
+      shape([[-half+27,-73],[-half+57,roof],[half-52,roof],[half-23,-74]],light,edge,1.2);
+      shape([[-half+57,roof],[-half+41,roof-16],[half-71,roof-17],[half-52,roof]],edge,light,1.2);
+      shape([[-half+37,-77],[-half+61,roof+5],[half-55,roof+5],[half-32,-78]],"#86b4ba",edge,1.4);
+      path("M-8 -104 L-6 -76 M-4 -71 L-4 -30",null,dark,1.5);
+      if (taxi) rect(-31,roof-22,36,13,3,"#f5d47c");
+      if (police) {
+        rect(-35,roof-19,39,9,2,"#6a8cbb");
+        rect(-35,roof-19,18,9,2,"#e47771");
+        rect(-half+11,-56,width-42,10,2,"#f4e9d4");
+      }
+      if (race) {
+        shape([[-47,-55],[-10,-69],[-16,-53],[31,-56],[8,-40],[17,-52],[-24,-40]],"#ffe480");
+        ctx.fillStyle="#fff0c4";
+        ctx.textAlign="center";
+        ctx.font="bold 27px " + FONT;
+        ctx.fillText("95",42,-40);
+        rect(-half-9,-86,36,7,2,"#e4433c");
+        shape([[half-56,-95],[half-45,-96],[half-28,-79],[half-44,-79]],"#fff1d4");
+        oval(half-43,-86,3.5,5.2,"#483c4a");
+        oval(half-42,-87,1.1,1.3,"#fff9e6");
+      }
+    }
+    shape([[half-21,-50],[half+7,-48],[half+9,-41],[half-18,-41]],"#fff0ba");
+    rect(-half + 1,-50,10,9,2,brake ? "#ff7372" : "#a34048");
+    path("M" + (half-19) + " -29 L" + (half+4) + " -28",null,"#cbd0bb",3);
+    wheel(backWheel,-24,main ? 22 : 19,drive * .13);
+    wheel(frontWheel,-24,main ? 23 : 20,drive * .13);
+    ctx.restore();
+  }
+
+  function duck(x,y,s,time) {
+    const surprised = smooth(between(time,IMPACT-0.16,IMPACT+0.22));
+    const hop = time > IMPACT && time < IMPACT+.52 ? Math.sin(between(time,IMPACT,IMPACT+.52)*Math.PI)*25 : 0;
+    const bob = Math.sin(time*5.2)*1.3;
+    const open = Math.max(...[6.65,7.07,14.25].map((at) =>
+      Math.max(0,1-Math.abs(time-at)/.145))) * 9;
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.scale(s,s);
+    oval(-5,1,55,10,"#669172");
+    ctx.translate(0,-hop);
+    path("M-17 -12 L-19 -3 L-9 -2 M7 -12 L8 -3 L19 -3",null,"#ce763b",4.7);
+    path("M-49 -28 Q-39 -41 -28 -67 Q-15 -84 20 -70 Q28 -60 47 -62 Q58 -23 28 -15 Q-17 1 -49 -28Z","#e4a33a");
+    path("M-50 -31 Q-40 -45 -28 -70 Q-15 -86 20 -74 Q29 -61 48 -65 Q58 -26 27 -19 Q-17 -4 -50 -31Z","#ffd762","#ffedac",2);
+    path("M1 -66 Q19 -63 31 -47 Q18 -30 -9 -36 Q-22 -42 -15 -52 Q-10 -62 1 -66Z","#efb843","#ffe389",2);
+    ctx.save();
+    ctx.translate(-28,-70 - surprised*4 + bob);
+    ctx.rotate(surprised*.14);
+    oval(0,1,31,29,"#dc9d34");
+    oval(-1,-3,31,29,"#ffdc69");
+    path("M-24 -17 Q-10 -39 10 -26",null,"#fff0aa",2.1);
+    oval(-16,6,8,5,"#f7a76a",-.20);
+    const blink = (time +.08) % 3.03 < .075;
+    oval(-11,-9,4.8,blink ? 1 : 6.4,INK);
+    if (!blink) oval(-12,-11,1.4,1.4,"#fff4d7");
+    shape([[-23,0],[-46,3],[-51,9],[-38,12+open],[-23,8]],"#d67e45");
+    if (open > 1) shape([[-24,4],[-44,8],[-34,9+open],[-23,8]],"#8c4e45");
+    shape([[-24,-1],[-41,0],[-49,7],[-39,10],[-24,7]],"#f7a35a");
+    path("M-42 5 L-38 3",null,"#ffd48a",1.1);
+    path("M-5 -30 Q-11 -38 -18 -34 M2 -31 Q-1 -41 -7 -39",null,"#ffd762",4);
+    ctx.restore();
+    ctx.restore();
+  }
+
+  function star(x,y,r,angle,face = true) {
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.rotate(angle);
+    const points = [];
+    for (let i = 0; i < 10; i++) {
+      const theta = i * Math.PI / 5 - Math.PI / 2;
+      const length = i % 2 ? r * .47 : r;
+      points.push([Math.cos(theta)*length, Math.sin(theta)*length]);
+    }
+    ctx.save();
+    ctx.translate(r*.069,r*.122);
+    shape(points,"#df9335","#ecaa4b",2);
+    ctx.restore();
+    shape(points,GOLD,"#ffedaa",2);
+    for (let i = 0; i < 10; i++) {
+      shape([[0,0],points[i],points[(i+1)%10]],i % 2 ? "#ffda6a" : "#f4b044");
+    }
+    path(`M0 ${-r*.92} L0 0 L${r*.88} ${-r*.29} M0 0 L${-r*.56} ${r*.76}`, null,"#ffe58c",1.5);
+    if (face) {
+      oval(-r*.145,r*.005,r*.039,r*.064,INK);
+      oval(r*.145,r*.005,r*.039,r*.064,INK);
+      path(`M${-r*.073} ${r*.107} Q0 ${r*.17} ${r*.073} ${r*.107}`,null,"#784e3c",Math.max(1.4,r*.023));
+      oval(-r*.26,r*.10,r*.063,r*.037,"#ed9750");
+      oval(r*.26,r*.10,r*.063,r*.037,"#ed9750");
+    }
+    ctx.restore();
+  }
+
+  const fragments = Array.from({length:26}, (_, i) => ({
+    ox: (hash(i * 9 + 42) - .5) * 194,
+    oy: -28 - hash(i * 7 + 60) * 91,
+    vx: (hash(i * 11 + 5) - .51) * 440,
+    vy: -48 - hash(i * 13 + 90) * 304,
+    spin: (hash(i * 17 + 55) - .5) * 15,
+    size: 8 + hash(i * 29 + 23) * (i < 8 ? 46 : 17),
+    floor: -8 + hash(i * 19 + 121) * 47,
+    color: ["#ec6948","#ff9d76","#e05c48","#82b4b3","#f5d9a3","#fff0cc"][i % 6]
+  }));
+
+  function debris(age) {
+    const gravity = 583;
+    for (const piece of fragments) {
+      const hit = (-piece.vy + Math.sqrt(piece.vy**2 + 2*gravity*(piece.floor-piece.oy)))/gravity;
+      const elapsed = Math.min(hit,age);
+      const x = CAR_X + piece.ox + piece.vx*elapsed;
+      const y = CAR_Y + piece.oy + piece.vy*elapsed + gravity*elapsed*elapsed/2;
+      const z = piece.size;
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.rotate(piece.spin*elapsed + piece.ox*.03);
+      shape([[-z*.54,-z*.29],[z*.26,-z*.58],[z*.52,z*.17],[z*.19,z*.40],[-z*.48,z*.25]],piece.color,"#f9dfb9",1.15);
+      shape([[-z*.54,-z*.29],[z*.05,-z*.09],[z*.19,z*.40],[-z*.48,z*.25]],shade(piece.color,-22));
+      ctx.restore();
+    }
+    const spin = Math.min(age,1.54);
+    wheel(CAR_X - 57 - 161*spin,CAR_Y-17-Math.max(0,1.49-age)*Math.abs(Math.sin(age*6.7))*29,17,-spin*10);
+    wheel(CAR_X + 77 + 126*spin,CAR_Y+13-Math.max(0,1.31-age)*Math.abs(Math.sin(age*6.6))*26,19,spin*9);
+  }
+
+  const traffic = [
+    ["bus","#d7a850"],["taxi","#e5b950"],["race","#d8473f"],["police","#7699b4"],
+    ["van","#87a961"],["compact","#ae79a6"],["compact","#5aaa9f"],["truck","#648cae"],
+    ["bus","#bd745e"],["compact","#e0977d"],["truck","#76967d"],["van","#baa9d3"],
+    ["van","#5fa5a2"],["truck","#b186a7"],["compact","#e2b769"],["police","#7098b6"],
+    ["taxi","#dfac59"],["bus","#78aaa0"],["compact","#d38a69"],["truck","#64a9ac"],
+    ["compact","#b68b9d"],["van","#a8a46e"],["compact","#da846e"],["bus","#84a778"]
+  ];
+
+  function jam(t, farLane) {
+    for (let row = 0; row < 6; row++) {
+      for (const direction of [1,-1]) {
+        const i = (farLane ? 12 : 0)+row*2+(direction === 1 ? 0 : 1);
+        const arrival = 8.08 + row*.46 + (farLane ? .25 : 0) + (direction === -1 ? .17 : 0);
+        if (t < arrival) continue;
+        const p = between(t,arrival,arrival+1.47+(row % 3)*.13);
+        const target = CAR_X - direction*(155+124*row) + (farLane ? direction * 18 : 0);
+        const startOffset = 624 - row * 46;
+        const distance = -direction * startOffset * (1-p)**2.35;
+        const [type,color] = traffic[i];
+        const brake = p > .77 && p < 1;
+        car(target+distance,farLane ? 418 : 511,farLane ? .383 : .425,
+          type,color,(startOffset-Math.abs(distance))*.18,direction,brake);
+      }
+    }
+  }
+
+  function roadScene(t) {
+    const travel = Math.min(t,IMPACT) / IMPACT;
+    const x = lerp(296,CAR_X,travel);
+    const focus = smooth(between(t,.12,3.62));
+    const reveal = smooth(between(t,7.55,11.35));
+    const hitAge = t-IMPACT;
+    const shake = hitAge > 0 ? Math.sin(hitAge*48)*Math.exp(-hitAge*11)*10 : 0;
+    const zoom = lerp(1.17,1.78, focus) * lerp(1,.559,reveal);
+    const atX = lerp(x+88,640,reveal);
+    const atY = lerp(369 + 9*focus,360,reveal);
+    ctx.save();
+    ctx.translate(W/2+shake,H/2+shake*.62);
+    ctx.scale(zoom,zoom);
+    ctx.translate(-atX,-atY);
+    backdrop(t);
+    if (t > 3.75 && t < IMPACT) {
+      const fall = between(t,3.75,IMPACT);
+      const starX = lerp(777,CAR_X+10,fall**1.5);
+      const starY = lerp(34,269,fall**1.28);
+      oval(starX,443,36+29*fall,7+6*fall,`rgba(43,34,61,${.08+fall*.21})`);
+      for (let i = 0; i < 4; i++) {
+        const length = 29 + (i % 3) * 13 + 42*fall;
+        const sx = starX + 39 + (i-1.6)*23;
+        const sy = starY - 37 - i*13;
+        path(`M${sx} ${sy} l${length*.29} ${-length}`,null,i%2 ? "#ffda7a" : "#fff2c2",2.3+i*.42);
+      }
+      star(starX,starY,lerp(37,86,fall),lerp(1.9,-.05,fall),true);
+    }
+    jam(t,true);
+    if (t < IMPACT) {
+      car(x,CAR_Y,1.05,"paper",ORANGE,x*.175);
+    } else {
+      if (hitAge < .25) {
+        for (let i=0;i<9;i++) {
+          const angle = (i*1.21 + 2.9) % TAU;
+          const length = i%2 ? 38 : 64;
+          const start = 54+hitAge*260;
+          const end = start + length*(1-hitAge/.25);
+          path(`M${CAR_X+Math.cos(angle)*start} ${385+Math.sin(angle)*start*.78} L${CAR_X+Math.cos(angle)*end} ${385+Math.sin(angle)*end*.78}`,null,i%2 ? "#ffdc71":"#fff0bc",3.4);
+        }
+      }
+      const land = between(t,IMPACT,IMPACT+.37);
+      const settle = Math.sin(land*Math.PI)*14;
+      oval(CAR_X+13,465,110,16,"rgba(43,34,61,.25)");
+      star(CAR_X+13,lerp(269,412,easeOut(land))-settle,lerp(86,98,land),lerp(-.05,.24,easeOut(land)));
+      debris(hitAge);
+    }
+    jam(t,false);
+    duck(830,570,1.16,t);
+    ctx.restore();
+  }
+
+  const lands = [
+    [[-292,-80],[-256,-156],[-234,-141],[-195,-193],[-159,-187],[-145,-211],[-95,-198],[-77,-174],[-82,-141],[-109,-124],[-106,-99],[-132,-78],[-147,-60],[-137,-37],[-109,-29],[-101,-7],[-131,-15],[-157,-39],[-181,-67],[-211,-67],[-236,-93],[-257,-72]],
+    [[-147,-222],[-118,-261],[-51,-273],[-34,-244],[-48,-213],[-74,-197],[-111,-185],[-113,-207]],
+    [[-108,-5],[-72,8],[-49,46],[-14,60],[-6,87],[-40,107],[-47,139],[-68,164],[-73,203],[-97,217],[-118,197],[-121,162],[-136,124],[-140,85],[-129,53],[-126,24]],
+    [[-6,-111],[23,-151],[55,-148],[74,-168],[99,-160],[113,-189],[134,-177],[173,-196],[198,-180],[227,-179],[251,-135],[274,-125],[280,-81],[246,-57],[228,-23],[203,-21],[182,-36],[162,-14],[143,17],[125,11],[116,-20],[83,-13],[64,-39],[41,-36],[24,-52],[13,-68],[-13,-78],[-21,-93]],
+    [[3,-56],[46,-61],[75,-44],[94,-28],[73,-5],[80,19],[58,46],[53,66],[31,84],[7,72],[0,44],[-14,29],[-22,-5],[-12,-29]],
+    [[187,91],[215,68],[252,74],[272,100],[290,119],[279,158],[241,161],[221,145],[186,152],[170,135],[171,111]],
+    [[-187,222],[-135,237],[-82,231],[-35,245],[6,232],[56,242],[113,228],[160,242],[180,256],[141,273],[69,286],[-12,292],[-104,271]]
+  ];
+
+  const routes = [
+    { d:"M-243 -127 C-199 -130 -164 -117 -153 -87 C-129 -48 -83 -26 -24 19", colors:["#eab963","#cf7b6e","#75a5ae","#9c88b8"] },
+    { d:"M-67 184 C-82 153 -87 114 -86 80 C-94 58 -54 51 -15 40", colors:["#af77aa","#df946e","#eccc75","#72aaa6"] },
+    { d:"M66 -145 C66 -107 38 -80 27 -66 C8 -46 9 -20 13 8", colors:["#83ae79","#dfaa51","#916f9f","#6b9caf"] },
+    { d:"M217 -144 C187 -108 172 -95 137 -78 C110 -62 74 -30 49 7", colors:["#da786b","#e4b861","#7ea46d","#8494bb"] },
+    { d:"M237 121 C162 118 159 85 129 76 C108 65 77 53 57 42", colors:["#e0a35c","#71aaa7","#b290b0","#dab871"] },
+    { d:"M28 132 C23 118 17 98 24 84 C26 73 38 67 36 53", colors:["#7da9af","#c88675","#ecc979"] }
+  ];
+
+  function routeGeometry(d) {
+    const route = document.createElementNS("http://www.w3.org/2000/svg","path");
+    route.setAttribute("d",d);
+    const length = route.getTotalLength();
+    return Array.from({length:Math.ceil(length)+1},(_, n) => route.getPointAtLength(Math.min(n,length)));
+  }
+  for (const route of routes) route.points = routeGeometry(route.d);
+
+  function tinyCar(x,y,angle,type,color,brake) {
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.rotate(angle);
+    const long = type === 0 ? 25 : type === 1 ? 21 : 18;
+    rect(-long/2+1,-5, long+2,12,3,"#40384b");
+    rect(-long/2,-6,long,11,2.5,color);
+    rect(-long/2+2,-5.5,long-4,2,1,shade(color,47));
+    rect(type===0 ? -1 : 1,-4.5,4.5,8,1,"#759ba2");
+    rect(-long/2+2,-4,2,2,1,brake ? "#ff8178" : "#af5d62");
+    rect(-long/2+2,2,2,2,1,brake ? "#ff8178" : "#af5d62");
+    rect(long/2-3,-4,2,2,1,"#ffefae");
+    rect(long/2-3,2,2,2,1,"#ffefae");
+    ctx.restore();
+  }
+
+  function globe(t) {
+    rect(-W,-H,3*W,4*H,0,"#f4d87e");
+    path("M0 493 Q236 372 495 451 Q789 568 1280 357 L1280 720 L0 720Z","#f0cb69");
+    path("M0 540 Q246 431 465 500 Q795 601 1280 411",null,"#fae2a0",2);
+    cloud(181,179,.98);
+    cloud(1100,160,.73);
+    cloud(166,481,.64);
+    cloud(1089,527,1.01);
+    for (let i=0;i<24;i++) {
+      const x = 68+hash(i+220)*1150;
+      const y = 64+hash(i+280)*599;
+      if (Math.hypot(x-640,y-353) < 335) continue;
+      if (i % 3 === 0) star(x,y,5+hash(i+110)*8,.22,false);
+      else oval(x,y,2.2,2.2,"#d8a759");
+    }
+    ctx.save();
+    ctx.translate(640,354);
+    const zoom = lerp(.87,1.03,easeOut(between(t,12.4,13.42)));
+    ctx.scale(zoom,zoom);
+    oval(9,18,302,300,"rgba(141,99,56,.28)");
+    oval(0,1,303,303,"#ecf0bc");
+    oval(0,0,297,297,"#80c3c3");
+    ctx.beginPath();
+    ctx.arc(0,0,295,0,TAU);
+    ctx.clip();
+    for (let i=-2;i<3;i++) {
+      const x = i*110;
+      path(`M${x*.46} -296 Q${x*1.58} 0 ${x*.46} 296`,null,"#a9d7ce",1.35);
+      const y = i*98;
+      path(`M-296 ${y*.85} Q0 ${y*1.38} 296 ${y*.85}`,null,"#a9d7ce",1.35);
+    }
+    ctx.save();
+    ctx.translate(3,5);
+    lands.forEach((land) => shape(land,"#549e9b"));
+    ctx.restore();
+    lands.forEach((land,i) => shape(land,i===6 ? "#c6d8a5":"#9dc382","#c2d697",1.4));
+    for (const [x,y,s] of [[-213,-78,6],[-150,-35,4],[126,22,9],[145,30,8],[161,42,6],[182,49,8],[89,53,4],[226,-5,4],[-14,-175,6],[-32,-125,4]]) {
+      oval(x,y,s,s*.53,"#a1c280",-.38);
+    }
+    for (let r=0;r<routes.length;r++) {
+      const {d,colors,points} = routes[r];
+      path(d,null,"#5f8b7f",24);
+      path(d,null,"#fff0b3",21);
+      path(d,null,"#72687c",16);
+      ctx.save();
+      ctx.setLineDash([7,8]);
+      path(d,null,"#d5bd9e",1.1);
+      ctx.restore();
+      const last = points.length-1;
+      const spacing = 27;
+      const cars = Math.min(10, Math.floor((last-10)/spacing)+1);
+      const approach = between(t,12.08+r*.045,14.04+r*.07);
+      const front = (last-9)*easeOut(approach);
+      for (let i=0;i<cars;i++) {
+        const k = Math.round(front-i*spacing);
+        if (k < 2) continue;
+        const center = points[k];
+        const next = points[Math.min(last,k+4)];
+        const prev = points[Math.max(0,k-4)];
+        tinyCar(center.x,center.y,Math.atan2(next.y-prev.y,next.x-prev.x),i%3,colors[i%colors.length],approach>.79 && approach<1);
+      }
+    }
+    oval(22,34,70,33,"#589b94");
+    for (let i=0;i<9;i++) {
+      const x = -20+hash(i+49)*97;
+      const y = 14+hash(i+89)*48;
+      const c = ["#f4cca2","#e96a54","#e9a17b"][i%3];
+      shape([[x-4,y],[x+7,y-4],[x+8,y+4],[x-4,y+5]],c,"#f5e0ae",.9);
+    }
+    star(21,25,44,.21);
+    ctx.restore();
+    duck(994,641,1.23,t);
+  }
+
+  const TARGET = 5;
+  const SPEED = 300;
+  const LANES = [369, 470, 571];
+  const TOP = 275;
+  const BOTTOM = 592;
+  const INTRO_LENGTH = 2.65;
+  const FIRST_CRASH = 1.66;
+  const DUCK_SPACING = 2.56;
+  const PLAYER_LOCK = 0.54;
+  const SKIP_MOTION = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const $ = (id) => document.getElementById(id);
+  const stage = $("stage");
+  const scoreLabel = $("duck-score");
+  const livesLabel = $("lives");
+  const hearts = [...livesLabel.children];
+  const notice = $("notice");
+  const screen = $("screen");
+  const pauseButton = $("pause");
+  const actionButton = $("action");
+  const up = $("lane-up");
+  const down = $("lane-down");
+  const muteButton = $("sound");
+  const palette = [
+    ["bus","#ddad51"], ["van","#68aea6"], ["truck","#9389b8"],
+    ["taxi","#f0c35b"], ["police","#6a99bb"], ["race","#d8493f"],
+    ["compact","#8fbb71"], ["truck","#77976f"], ["bus","#d88970"],
+    ["compact","#af83a9"], ["van","#67aeb1"], ["compact","#e5a667"]
+  ];
+  const levels = [
+    { time: 4.25, lane: 0, type: 0 },
+    { time: 5.05, lane: 2, type: 1 },
+    { time: 6.27, lane: 1, type: 2 },
+    { time: 7.10, lane: 0, type: 5 },
+    { time: 8.15, lane: 2, type: 3 },
+    { time: 8.82, lane: 0, type: 4 },
+    { time: 9.55, lane: 1, type: 6 },
+    { time: 10.83, lane: 2, type: 7 },
+    { time: 11.72, lane: 1, type: 8 },
+    { time: 12.19, lane: 0, type: 9 },
+    { time: 13.07, lane: 0, type: 10 },
+    { time: 13.82, lane: 2, type: 11 }
+  ];
+  const repeatingTypes = [0,1,2,3,4,6,7,8,9,10,11];
+  const duckLanes = [1,0,2,1,2,0,1,2,1,0];
+
+  let game;
+  let phase = "welcome";
+  let paused = false;
+  let muted = false;
+  let audioContext;
+  let soundBus;
+  let animationTime = 0;
+  let previousFrame = 0;
+  let viewWidth = W;
+  let left = 0;
+  let scale = 1;
+  let playerX = 225;
+  let visibleNotice = "";
+
+  const scenery = document.createElement("canvas");
+  scenery.width = W;
+  scenery.height = H;
+  function cacheScenery() {
+    ctx.setTransform(1,0,0,1,0,0);
+    backdrop(0);
+    scenery.getContext("2d").drawImage(canvas,0,0,W,H);
+  }
+  cacheScenery();
+
+  function freshGame() {
+    return {
+      time: 0, lane: 1, y: LANES[1], lives: 3, ducks: 0,
+      objects: [], duckIndex: 0, carIndex: 0, starIndex: 0,
+      nextTraffic: 14.9, nextStar: 5.2, invincible: 0, broken: 0,
+      effects: [], noticeText: "", noticeUntil: 0, ending: 0
+    };
+  }
+  game = freshGame();
+
+  function audioReady() {
+    if (muted) return;
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return;
+    if (!audioContext) {
+      audioContext = new Audio();
+      soundBus = audioContext.createGain();
+      soundBus.gain.value = .40;
+      soundBus.connect(audioContext.destination);
+    }
+    if (audioContext.state === "suspended") {
+      audioContext.resume().catch(() => {});
+    }
+  }
+
+  function voice(at, length, initial, final, amplitude, timbre = "sine") {
+    if (!audioContext || muted) return;
+    const oscillator = audioContext.createOscillator();
+    const level = audioContext.createGain();
+    oscillator.type = timbre;
+    oscillator.frequency.setValueAtTime(initial,at);
+    oscillator.frequency.exponentialRampToValueAtTime(final,at+length);
+    level.gain.setValueAtTime(.0001,at);
+    level.gain.exponentialRampToValueAtTime(amplitude,at+.025);
+    level.gain.exponentialRampToValueAtTime(.0001,at+length);
+    oscillator.connect(level).connect(soundBus);
+    oscillator.start(at);
+    oscillator.stop(at+length);
+  }
+
+  function foley(name) {
+    if (!audioContext || muted) return;
+    const at = audioContext.currentTime;
+    switch (name) {
+      case "duck":
+        voice(at,.17,420,280,.16,"triangle");
+        voice(at,.141,830,580,.078,"triangle");
+        voice(at+.154,.12,490,350,.13,"triangle");
+        break;
+      case "crash": {
+        const buffer = audioContext.createBuffer(1,Math.round(audioContext.sampleRate*.28),audioContext.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i=0;i<data.length;i++) {
+          const t = i/data.length;
+          data[i] = (hash(i)-.5)*Math.min(1,t*110)*Math.exp(-8*t)*.95;
+        }
+        const source = audioContext.createBufferSource();
+        const filter = audioContext.createBiquadFilter();
+        source.buffer = buffer;
+        filter.type = "lowpass";
+        filter.frequency.value = 1860;
+        source.connect(filter).connect(soundBus);
+        source.start();
+        voice(at,.22,134,57,.26,"triangle");
+        break;
+      }
+      case "fall":
+        voice(at,.43,680,245,.064,"triangle");
+        break;
+      case "horn":
+        voice(at,.22,287,281,.09,"triangle");
+        voice(at+.24,.16,387,380,.062,"triangle");
+        break;
+      case "win":
+        [523,659,784,1047].forEach((note,i) => voice(at+i*.115,.26,note,note,.142,"triangle"));
+        break;
+      case "switch":
+        voice(at,.09,278,356,.034,"sine");
+        break;
+    }
+  }
+
+  function showNotice(message, seconds = 2) {
+    game.noticeText = message;
+    game.noticeUntil = game.time + seconds;
+  }
+
+  function updateHud() {
+    scoreLabel.textContent = game.ducks + " / " + TARGET;
+    livesLabel.setAttribute("aria-label","剩余 " + game.lives + " 辆纸车");
+    hearts.forEach((heart,i) => heart.classList.toggle("spent",i >= game.lives));
+  }
+
+  function updateNotice() {
+    const message = paused || phase === "welcome" || phase === "lost" || phase === "won"
+      ? ""
+      : game.time < game.noticeUntil ? game.noticeText : "";
+    if (message !== visibleNotice) {
+      visibleNotice = message;
+      notice.textContent = message;
+      notice.hidden = !message;
+    }
+  }
+
+  function showScreen(title, description, button) {
+    if (!title) {
+      screen.hidden = true;
+      return;
+    }
+    screen.hidden = false;
+    screen.classList.toggle("center",paused || phase === "lost");
+    $("screen-title").textContent = title;
+    $("screen-text").textContent = description;
+    $("action-label").textContent = button;
+  }
+
+  function updateControls() {
+    const canSteer = phase === "play" && !paused;
+    up.disabled = !canSteer;
+    down.disabled = !canSteer;
+    pauseButton.disabled = phase !== "play" && phase !== "intro";
+    pauseButton.setAttribute("aria-label",paused ? "继续游戏" : "暂停游戏");
+    $("pause-label").textContent = paused ? "继续" : "暂停";
+    $("pause-icon").setAttribute("d",paused ? "M8 5v14l11-7z" : "M9 5v14M15 5v14");
+    $("hud").hidden = phase === "welcome" || phase === "intro" || phase === "won" || phase === "lost";
+    updateNotice();
+  }
+
+  function start() {
+    game = freshGame();
+    phase = "intro";
+    paused = false;
+    stage.classList.remove("wave");
+    updateHud();
+    updateControls();
+    showScreen();
+    showNotice("星星掉下来了！",FIRST_CRASH+.37);
+  }
+
+  function startDriving() {
+    game = freshGame();
+    phase = "play";
+    updateControls();
+    showNotice("新纸车出发，快去接小鸭！",1.7);
+    spawnDuck(0);
+    game.duckIndex = 1;
+  }
+
+  function togglePause() {
+    if (phase !== "intro" && phase !== "play") return;
+    paused = !paused;
+    if (paused) {
+      showScreen("休息一下", "小鸭子会在路边等你。", "继续开车");
+    } else {
+      showScreen();
+    }
+    updateControls();
+  }
+
+  function finish(won) {
+    phase = won ? "won" : "lost";
+    game.ending = 0;
+    stage.classList.remove("wave");
+    updateControls();
+    if (won) {
+      foley("win");
+      showScreen("小鸭到齐啦！", "你接到了 5 只小鸭。各地的车排成长队，都在等星星让路。", "再玩一局");
+    } else {
+      showScreen("再折一辆吧！", "接到了 " + game.ducks + " / " + TARGET + " 只小鸭。", "再试一次");
+    }
+  }
+
+  function chooseLane(lane) {
+    if (phase !== "play" || paused) return;
+    const next = Math.max(0,Math.min(LANES.length-1,lane));
+    if (game.lane !== next) {
+      game.lane = next;
+      foley("switch");
+    }
+  }
+
+  function spawnX() {
+    return left + viewWidth + 80;
+  }
+
+  function spawnDuck(index) {
+    game.objects.push({
+      kind: "duck", lane: duckLanes[index % duckLanes.length], x: spawnX(), age: 0
+    });
+  }
+
+  function duckCollisionTime(index) {
+    return index*DUCK_SPACING + (spawnX() - playerX)/SPEED;
+  }
+
+  function protectedDuckLane(at) {
+    const endOfPreviousCrossing = .38;
+    const leadTime = 1.95;
+    const travelTime = (spawnX() - playerX)/SPEED;
+    const index = Math.max(0,Math.ceil((at-travelTime-endOfPreviousCrossing)/DUCK_SPACING));
+    return duckCollisionTime(index)-at <= leadTime ? duckLanes[index % duckLanes.length] : -1;
+  }
+
+  function trafficLane(lane, speed) {
+    const collision = game.time + (spawnX() - playerX)/speed;
+    const reserved = protectedDuckLane(collision);
+    const candidates = [lane,(lane+1)%LANES.length,(lane+2)%LANES.length];
+    const spacing = 250;
+    return candidates.find((candidate) => candidate !== reserved && !game.objects.some((object) =>
+      object.kind === "traffic" && object.lane === candidate && spawnX()-object.x < spacing))
+      ?? candidates.find((candidate) => candidate !== reserved);
+  }
+
+  function spawnVehicle(lane, type) {
+    const [model,color] = palette[type];
+    const speed = model === "race" ? 360 : SPEED;
+    game.objects.push({
+      kind: "traffic", lane: trafficLane(lane,speed),
+      x: spawnX(), speed, model, color, age: 0
+    });
+  }
+
+  function spawnStar() {
+    let lane = [0,2,1,0,1,2][game.starIndex % 6];
+    const reserved = protectedDuckLane(game.time+1.36);
+    if (lane === reserved) lane = (lane+2)%LANES.length;
+    game.objects.push({ kind: "star", lane, x: playerX, age: 0 });
+    game.starIndex++;
+  }
+
+  const burstPieces = fragments.slice(0,19);
+  function burst(x,y,big = false,colors = null) {
+    game.effects.push({ x, y, age: 0, big, colors });
+  }
+
+  function dealHit(kind, x) {
+    if (game.invincible > 0 || game.lives === 0) return;
+    game.lives--;
+    game.broken = PLAYER_LOCK;
+    game.invincible = 1.8;
+    burst(x,game.y,true);
+    foley("crash");
+    updateHud();
+    if (game.lives === 0) return;
+    showNotice(kind === "star" ? "纸车碎了！换一辆再来" : "撞到车啦！换一辆再来",1.55);
+  }
+
+  function updateIntro(dt) {
+    const before = game.time;
+    game.time += dt;
+    if (before < .7 && game.time >= .7) foley("fall");
+    if (before < FIRST_CRASH && game.time >= FIRST_CRASH) {
+      const x = left + viewWidth*.48;
+      burst(x,LANES[1]+5,true);
+      foley("crash");
+    }
+    if (before < 2.25 && game.time >= 2.25) foley("duck");
+    if (game.time >= INTRO_LENGTH) startDriving();
+  }
+
+  function updateGame(dt) {
+    const before = game.time;
+    game.time += dt;
+    game.y += (LANES[game.lane] - game.y) * (1-Math.exp(-17*dt));
+    game.broken = Math.max(0,game.broken-dt);
+    game.invincible = Math.max(0,game.invincible-dt);
+    if (game.lives === 0) {
+      if (game.broken === 0) finish(false);
+      return;
+    }
+    if (game.time >= game.duckIndex*DUCK_SPACING) {
+      spawnDuck(game.duckIndex);
+      game.duckIndex++;
+    }
+    if (before < 4.25 && game.time >= 4.25) {
+      stage.classList.add("wave");
+      showNotice("各地的车都来了！",2.2);
+      foley("horn");
+    }
+    const row = levels[game.carIndex];
+    if (row && game.time >= row.time) {
+      spawnVehicle(row.lane,row.type);
+      game.carIndex++;
+    }
+    if (game.time >= game.nextTraffic) {
+      const index = game.carIndex++ - levels.length;
+      spawnVehicle([2,0,1,2,1,0][index % 6],repeatingTypes[index % repeatingTypes.length]);
+      game.nextTraffic += 1.14 + hash(index+5)*.28;
+    }
+    if (game.time >= game.nextStar) {
+      spawnStar();
+      game.nextStar += 6.2;
+    }
+
+    for (const object of game.objects) {
+      const lastAge = object.age;
+      object.age += dt;
+      if (object.kind === "star") {
+        object.x = playerX;
+        if (lastAge < .91 && object.age >= .91) foley("fall");
+        if (lastAge < 1.36 && object.age >= 1.36) {
+          burst(playerX,LANES[object.lane]-7,false,["#ffc75b","#ffe79c","#ffefa8"]);
+          if (Math.abs(game.y-LANES[object.lane]) < 41 && game.invincible <= 0) {
+            dealHit("star",playerX);
+          } else {
+            foley("crash");
+          }
+        }
+        continue;
+      }
+      object.x -= (object.speed || SPEED)*dt;
+      const laneY = LANES[object.lane];
+      const dx = Math.abs(object.x - playerX);
+      if (object.done || Math.abs(game.y-laneY) > (object.kind === "duck" ? 46 : 38)
+        || dx > (object.kind === "duck" ? 59 : 103)) continue;
+      if (object.kind === "duck" && game.broken <= 0) {
+        object.done = true;
+        game.ducks++;
+        foley("duck");
+        burst(playerX + 38,laneY-37,false,["#fff3ad","#ffc950","#ffe483"]);
+        updateHud();
+      } else if (object.kind === "traffic" && game.invincible <= 0) {
+        object.done = true;
+        dealHit("traffic",playerX);
+      }
+    }
+
+    game.objects = game.objects.filter((object) => object.kind === "star"
+      ? object.age < 2.45
+      : object.x > left-220 && (object.kind !== "duck" || !object.done));
+    if (game.ducks >= TARGET && game.lives > 0) finish(true);
+  }
+
+  function resize() {
+    const box = canvas.getBoundingClientRect();
+    if (!box.width || !box.height) return;
+    const density = Math.min(devicePixelRatio || 1,2);
+    const width = Math.round(box.width*density);
+    const height = Math.round(box.height*density);
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+    }
+    scale = canvas.height / H;
+    viewWidth = canvas.width / scale;
+    left = (W-viewWidth)/2;
+    const nextPlayerX = left + viewWidth*.255;
+    const shift = nextPlayerX - playerX;
+    if (phase === "play") {
+      game.objects.forEach((object) => { object.x += shift; });
+      game.effects.forEach((effect) => { effect.x += shift; });
+    }
+    playerX = nextPlayerX;
+    draw();
+  }
+
+  function line(x1,y1,x2,y2,color,width) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    ctx.moveTo(x1,y1);
+    ctx.lineTo(x2,y2);
+    ctx.stroke();
+  }
+
+  function street(scroll, highlightedLane = null) {
+    rect(-30,0,W+60,H,0,"#a8c783");
+    ctx.drawImage(scenery,0,0,1280,340,0,0,1280,250);
+    path("M-20 245 Q120 238 238 246 T477 247 T702 245 T928 247 T1310 244 L1310 270 L-20 270Z","#a8c783");
+    rect(-40,TOP-10,W+80,BOTTOM-TOP+25,0,"#749472");
+    rect(-40,TOP-11,W+80,BOTTOM-TOP+21,0,"#f1d7a3");
+    rect(-40,TOP-1,W+80,BOTTOM-TOP+2,0,"#777184");
+    for (let index=0;index<LANES.length;index++) {
+      const y = TOP+index*105;
+      rect(-40,y,W+80,103,0,index%2 ? "#756e83" : "#81798a");
+      if (highlightedLane === index) {
+        rect(-40,y+2,W+80,99,0,"rgba(237,219,178,.13)");
+      }
+      if (index) {
+        for (let x=-96-scroll%102;x<W+102;x+=102) {
+          rect(x,y-1,44,4,2,"#eddaa9");
+        }
+      }
+    }
+    line(-20,TOP+9,W+20,TOP+9,"#b3a3a2",1.8);
+    line(-20,BOTTOM-8,W+20,BOTTOM-8,"#b3a3a2",1.8);
+    const verge = "M-60 644 Q134 611 335 649 Q561 690 775 649 Q1008 612 1330 651 L1330 749 L-60 749Z";
+    path(verge,"#8db275");
+    path("M827 684 Q928 639 1123 665 Q1202 690 1113 724 L857 742 Q813 722 827 684Z","#6daea9");
+    path("M866 694 Q925 676 989 682 M1043 706 Q1090 701 1129 705",null,"#add7cf",2.8);
+    for (let i=0;i<23;i++) {
+      const x=(i*103+hash(i+9)*56+W*5-scroll*.48)%(W+96)-48;
+      const y=613+hash(i+92)*128;
+      if (y > 665 && x > 806 && x < 1147) continue;
+      flower(x,y,.56+hash(i+23)*.4,["#fff0c4","#f6d56c","#e68974"][i%3],
+        Math.sin(scroll*.011+i)*.125);
+    }
+    pine(46,716,1.12,["#679273","#477c64","#578369"]);
+    pine(1230,735,1.29,["#63916e","#44765e","#527d62"]);
+  }
+
+  function welcome() {
+    const scroll = SKIP_MOTION ? 0 : animationTime*24;
+    if (viewWidth < 1080) {
+      const x = left + viewWidth*.36;
+      const f = SKIP_MOTION ? 0 : animationTime;
+      ctx.save();
+      ctx.translate(0,-105);
+      street(scroll);
+      car(x,371,1.11,"paper",ORANGE,f*25);
+      star(left+viewWidth*.66,253+Math.sin(f*2)*11,55,.23+Math.sin(f*1.6)*.1);
+      duck(left+viewWidth*.81,376,.86,f);
+      ctx.restore();
+      return;
+    }
+    street(scroll);
+    const x = left + viewWidth*.70;
+    const f = SKIP_MOTION ? 0 : animationTime;
+    trafficInDistance(x-94,f);
+    car(x+16,519,1.42,"paper",ORANGE,f*26);
+    star(x+111,228+Math.sin(f*2)*11,82,.28+Math.sin(f*1.6)*.1);
+    duck(x+211,625,1.43,f);
+  }
+
+  function trafficInDistance(x,t) {
+    for (const [offset,model,color] of [[-129,"bus","#e1b45a"],[-12,"compact","#6db0a2"],[113,"truck","#a08eb9"]]) {
+      car(x+offset+Math.sin(t*.6+offset)*3,342,.37,model,color,10);
+    }
+  }
+
+  function introScene() {
+    const t=game.time;
+    const hitX=left+viewWidth*.48;
+    street(t*95);
+    if (t < FIRST_CRASH) {
+      const x=lerp(left+viewWidth*.26, hitX, between(t,0,FIRST_CRASH));
+      car(x,LANES[1],1.03,"paper",ORANGE,t*178);
+    }
+    const fall=between(t,.62,FIRST_CRASH);
+    if (t>.62 && t<FIRST_CRASH) {
+      const x=hitX+73*(1-fall);
+      const y=lerp(31,275,fall**1.2);
+      oval(hitX,LANES[1]-11,48+fall*25,11,"rgba(49,37,56,.22)");
+      if (fall>.37) {
+        for (let i=0;i<4;i++) {
+          const dx=(i-1.48)*23;
+          line(x+dx+20,y-26-i*11,x+dx+39,y-92-i*14,"#ffedbc",3);
+        }
+      }
+      star(x,y,lerp(35,77,fall),lerp(1.18,.05,fall));
+    } else if (t>=FIRST_CRASH) {
+      const land=easeOut(between(t,FIRST_CRASH,FIRST_CRASH+.26));
+      star(hitX,lerp(275,413,land),80,.13);
+    }
+    const duckX=hitX+Math.min(viewWidth*.27,257);
+    duck(duckX,BOTTOM+29,1.28,t>=2.25 ? 6.58+(t-2.25) : t);
+  }
+
+  function effectDrawing(effect) {
+    const {x,y,age,big,colors} = effect;
+    const time = Math.min(age,big ? .78 : .54);
+    ctx.save();
+    ctx.globalAlpha = age < .65 ? 1 : 1-between(age,.65,1.04);
+    for (const [i,piece] of burstPieces.entries()) {
+      const z = piece.size*(big ? .78 : .33);
+      const distance = big ? 1 : .73;
+      const px = x + piece.ox * (big ? .54 : .19) + piece.vx*time*distance;
+      const py = y + Math.min(12,piece.oy*.76+piece.vy*time*distance+236*time*time);
+      ctx.save();
+      ctx.translate(px,py);
+      ctx.rotate(time*piece.spin+i);
+      const color = colors ? colors[i%colors.length] : piece.color;
+      shape([[-z*.62,-z*.28],[z*.25,-z*.52],[z*.52,z*.2],[-z*.24,z*.47]],color,"#fff0bf",1.2);
+      ctx.restore();
+    }
+    if (big) {
+      wheel(x-46-time*144,y-13-Math.sin(time*3.4)*28,16,-time*8);
+      wheel(x+58+time*128,y-13-Math.sin(time*3.6)*36,17,time*8);
+    }
+    ctx.restore();
+  }
+
+  function duckMark(x,y,age) {
+    const bob = Math.sin(age*5.7)*3;
+    const s = .67+Math.sin(age*4.2)*.028;
+    oval(x,y,43,9,"rgba(247,211,112,.48)");
+    duck(x,y-1+bob,s,age);
+  }
+
+  function caution(x,y,age) {
+    const glow = .33+Math.sin(age*17)**2*.39;
+    oval(x,y,74,18,"rgba(72,47,71,.43)");
+    ctx.save();
+    ctx.globalAlpha=glow;
+    oval(x,y-2,68,15,"#ffd56e");
+    ctx.restore();
+    ctx.save();
+    ctx.setLineDash([7,7]);
+    ctx.lineWidth=3;
+    ctx.strokeStyle="#fff2b5";
+    ctx.beginPath();
+    ctx.ellipse(x,y-2,68,15,0,0,TAU);
+    ctx.stroke();
+    ctx.restore();
+    if (age < .96) {
+      shape([[x-10,y-54],[x+10,y-54],[x,y-42]],"#ffd06b","#fff2ba",1.8);
+    }
+  }
+
+  function drawStarHazard(object) {
+    const {age,x,lane} = object;
+    const y = LANES[lane];
+    if (age<1.36) caution(x,y-4,age);
+    if (age>.89 && age<1.36) {
+      const t = between(age,.89,1.36);
+      star(x+36*(1-t),lerp(y-260,y-49,t**1.36),lerp(25,56,t),lerp(.89,.16,t));
+    }
+    if (age>=1.36) {
+      ctx.save();
+      ctx.globalAlpha = 1-between(age,2.14,2.45);
+      star(x,y-44,55,.16);
+      ctx.restore();
+    }
+  }
+
+  function drivingScene() {
+    const scroll=game.time*SPEED;
+    const aiming = game.objects.find((object) => object.kind === "duck" && object.x >= playerX-55
+      && object.x < left+viewWidth-28);
+    street(scroll,aiming?.lane ?? null);
+    const drawLane = Math.max(0,Math.min(2,Math.round((game.y-LANES[0])/(LANES[1]-LANES[0]))));
+    for (let lane=0;lane<LANES.length;lane++) {
+      for (const object of game.objects) {
+        if (object.lane !== lane) continue;
+        if (object.kind === "duck") duckMark(object.x,LANES[lane]-4,object.age);
+        else if (object.kind === "traffic") {
+          car(object.x,LANES[lane],object.model === "bus" || object.model === "truck" ? .63 : .7,
+            object.model,object.color,object.model === "race" ? scroll*.13 : 12,1,
+            object.model !== "race");
+        } else {
+          drawStarHazard(object);
+        }
+      }
+      if (lane === drawLane && game.broken <= 0) {
+        ctx.save();
+        if (game.invincible > 0 && !SKIP_MOTION && Math.floor(game.invincible*12)%2) {
+          ctx.globalAlpha = .55;
+        }
+        car(playerX,game.y,.98,"paper",ORANGE,scroll*.21);
+        ctx.restore();
+      }
+    }
+  }
+
+
+  function draw() {
+    ctx.setTransform(scale,0,0,scale,-left*scale,0);
+    rect(left,0,viewWidth,H,0,SKY);
+    if (phase === "welcome") welcome();
+    else if (phase === "intro") introScene();
+    else if (phase === "won") {
+      ctx.save();
+      if (viewWidth >= 1080) {
+        rect(left,0,viewWidth,H,0,"#f4d87e");
+        ctx.translate(viewWidth*.128,-2);
+      } else {
+        rect(left,0,viewWidth,H,0,"#f4d87e");
+        ctx.translate(left+viewWidth*.51-640*.46,132-354*.46);
+        ctx.scale(.46,.46);
+      }
+      globe(12.4 + Math.min(game.ending,2.26));
+      ctx.restore();
+    } else drivingScene();
+    if (phase === "intro" || phase === "play") game.effects.forEach(effectDrawing);
+    ctx.save();
+    ctx.globalAlpha=.58;
+    ctx.fillStyle=grain;
+    ctx.fillRect(left,0,viewWidth,H);
+    ctx.restore();
+  }
+
+  function frame(now) {
+    const dt = previousFrame ? Math.min(.05,(now-previousFrame)/1000) : 0;
+    previousFrame = now;
+    if (!paused) {
+      animationTime += dt;
+      if (phase === "intro") updateIntro(dt);
+      else if (phase === "play") updateGame(dt);
+      else if (phase === "won") game.ending += dt;
+      for (const effect of game.effects) effect.age += dt;
+      game.effects = game.effects.filter((effect) => effect.age < 1.06);
+      updateNotice();
+    }
+    draw();
+    requestAnimationFrame(frame);
+  }
+
+  actionButton.addEventListener("click",() => {
+    audioReady();
+    if (paused) togglePause();
+    else start();
+  });
+
+  pauseButton.addEventListener("click",() => {
+    audioReady();
+    togglePause();
+  });
+
+  muteButton.addEventListener("click",() => {
+    muted = !muted;
+    if (!muted) audioReady();
+    if (soundBus) soundBus.gain.value = muted ? 0 : .40;
+    $("sound-label").textContent = muted ? "静音" : "声音";
+    $("sound-waves").setAttribute("d",muted ? "m15 9 6 6m0-6-6 6" : "M15 8a6 6 0 0 1 0 8m2.5-10a9 9 0 0 1 0 12");
+    muteButton.setAttribute("aria-label",muted ? "开启声音" : "关闭声音");
+    muteButton.setAttribute("aria-pressed",String(muted));
+  });
+
+  up.addEventListener("click",() => { audioReady(); chooseLane(game.lane-1); });
+  down.addEventListener("click",() => { audioReady(); chooseLane(game.lane+1); });
+  canvas.addEventListener("pointerdown",(event) => {
+    if (phase !== "play" || paused || event.button > 0) return;
+    const box = canvas.getBoundingClientRect();
+    const y = (event.clientY-box.top) / box.height * H;
+    const lane = LANES.reduce((best,next,index) => Math.abs(next-y) < Math.abs(LANES[best]-y) ? index : best,0);
+    audioReady();
+    chooseLane(lane);
+  });
+
+  window.addEventListener("keydown",(event) => {
+    const moves = { ArrowUp:-1, ArrowDown:1, w:-1, s:1, W:-1, S:1 };
+    const direction = moves[event.key];
+    if (direction && phase === "play" && !paused) {
+      event.preventDefault();
+      if (!event.repeat) {
+        audioReady();
+        chooseLane(game.lane+direction);
+      }
+    } else if ((event.key === "p" || event.key === "Escape") && !event.repeat) {
+      togglePause();
+    } else if (event.code === "Space" && !event.repeat && event.target === document.body) {
+      event.preventDefault();
+      audioReady();
+      if (paused) togglePause();
+      else if (phase === "welcome" || phase === "won" || phase === "lost") start();
+      else togglePause();
+    }
+  });
+
+  document.addEventListener("visibilitychange",() => {
+    if (document.hidden && !paused && (phase === "play" || phase === "intro")) togglePause();
+  });
+  new ResizeObserver(resize).observe(stage);
+  resize();
+  requestAnimationFrame(frame);
+
+})();
+</script>
+</body>
+</html>

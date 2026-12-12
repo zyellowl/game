@@ -3,6 +3,7 @@ const {games}=JSON.parse(readFileSync(new URL('../games.json',import.meta.url)))
 const bySlug=new Map(games.map(g=>[g.slug,g]));
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const icons={
+ archive:'<rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10q0 1 1 1h12q1 0 1-1V9m-9 4h4"/>',
  heart:'<path d="M20.8 4.6c-2.6-2.4-6.2-1.8-8.8 1-2.8-2.8-6.2-3.4-8.8-1C-.6 9 2.5 14 12 21 21.5 14 24.6 9 20.8 4.6Z"/>',
  grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
  clock:'<path d="M3 10a9.2 9.2 0 1 1 .75 6.5M2 5v6h5M12 7v5l3 2"/>',
@@ -39,7 +40,7 @@ const html=`<!doctype html>
 <title>啾啾游戏厅 · JOJOO</title>
 <meta name="description" content="爸爸和啾啾一起做的网页游戏。开赛车、玩拖吊、挖宝箱，和纸车车一起接小鸭！">
 <meta name="theme-color" content="#f5f8fe"><link rel="icon" href="art/jojo.svg">
-<link rel="stylesheet" href="arcade.css">
+<link rel="stylesheet" href="arcade.css?v=classic1">
 </head>
 <body><div class="wrap">
 <header class="top">
@@ -52,7 +53,7 @@ const html=`<!doctype html>
  <div class="dots">${featured.map(([s],i)=>`<button aria-label="展示${bySlug.get(s).title}" aria-current="${i===0}"></button>`).join('')}</div>
  <div class="switch"><button aria-label="上一款">${icon("back")}</button><button aria-label="下一款">${icon("arrow")}</button></div>
 </section>
-<div class="bar"><h1>${icon('star')}<span>全部游戏</span></h1><div class="filters" role="group" aria-label="按类型筛选">
+<div class="bar"><div class="library-title"><h1>${icon('star')}<span>全部游戏</span></h1><a class="classic" href="classic/" title="回到改版前的 12 款游戏">${icon('archive')}旧版游戏</a></div><div class="filters" role="group" aria-label="按类型筛选">
 ${['全部',...new Set(games.map(g=>g.category))].map((s,i)=>`<button aria-pressed="${i===0}">${s}</button>`).join('')}
 </div></div>
 <div class="grid">${cards}</div>

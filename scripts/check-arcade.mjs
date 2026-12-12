@@ -31,6 +31,28 @@ for(const {slug,title,href,thumb} of games){
     }
   }
 }
-for(const [,path] of home.matchAll(/(?:href|src)="(art\/[^"]+|arcade\.[^"]+)"/g))assert(existsSync(path),path);
+for(const [,path] of home.matchAll(/(?:href|src)="(art\/[^"]+|arcade\.[^"]+)"/g))assert(existsSync(path.split("?")[0]),path);
 new Script(get('arcade.js'));
 console.log('Catalogue, images, navigation and JS OK for '+games.length+' games.');
+
+const classic=get('classic/index.html');
+const original=JSON.parse(get('classic/games.json')).games;
+assert(home.includes('href="classic/"') && classic.includes('class="return" href="../"'));
+assert.equal(original.length,12);
+assert.equal((classic.match(/class="play"/g)||[]).length,original.length);
+const alternate=JSON.parse(get('astra-63/games.json')).games;
+for (const {slug,href,thumb} of original) {
+  const path='classic/'+href+(href.endsWith('/')?'index.html':'');
+  const text=get(path);
+  assert(classic.includes('class="play" href="'+href+'"'),path);
+  assert(existsSync('classic/'+thumb) && classic.includes('src="'+thumb+'"'),thumb);
+  assert(text.includes('<canvas') && !/\/Users\/|file:\/\/|localhost:|127\.0\.0\.1:/.test(text),path);
+  if (!href.endsWith('/')) assert(text.includes('<base href="../">'),path);
+  if (['tow-truck','cliff-jump','crash-lab','cars'].includes(slug)) {
+    assert(text.includes('archiveSaveData.getItem') && !text.includes('localStorage.setItem'),path);
+  }
+  const target='../classic/'+href;
+  assert.equal(alternate.find(g=>g.slug===slug).original_href,target);
+  assert(get('astra-63/index.html').includes('href="'+target+'"'));
+}
+console.log('Classic game links, covers, save isolation and comparison links OK for '+original.length+' games.');

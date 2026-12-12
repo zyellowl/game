@@ -1,6 +1,6 @@
 # 啾啾游戏厅
 
-[打开游戏厅](https://jojoo.cc/game/)
+[打开游戏厅](https://jojoo.cc/game/) · [旧版游戏](https://jojoo.cc/game/classic/)
 
 爸爸和啾啾一起设计的网页游戏。首页可以按竞速、冒险、探索和实验室筛选，点击卡片里的爱心可以收藏。最近玩过、收藏和成绩保存在本机浏览器。页面底部的「玩法与开发记录」保留初版日期和已知的原作模型。
 
@@ -40,4 +40,4 @@ node scripts/check-arcade.mjs
 
 新版使用原创车队和游戏实机画面缩略图。三张精选插画为图像工具生成的封面美术。赛车中 Car Concept（Eric Chadwick，Darmstadt Graphics Group GmbH，CC BY 4.0）经过减面、比例调整、部件重组及重新涂装，天空采用 Greg Zaal 的 Kloppenheim 06（Poly Haven，CC0）。完整来源和 three.js、fflate 许可见比赛玩法的「素材署名」。
 
-原有 assets、thumbs 和 paper-car/src 中的历史文件供旧版本参考，当前游戏厅不再读取这些目录。历史版本中涉及的电影角色及原图权利归原作者所有。请勿把历史素材作为新版资源打包分发。
+旧版入口 classic/ 保留改版前的 12 款游戏，共用原有 assets 和 thumbs 目录。拖吊、跳崖、赛车和撞击实验室第一次进入旧版时，会复制当前浏览器中已有的相应进度，此后独立保存。可在有完整 Git 历史的仓库执行 `node scripts/build-classic.mjs`，从 01558ed 重新生成旧版目录。历史版本中涉及的电影角色及原图权利归原作者所有。请勿把历史素材作为新版资源打包分发。

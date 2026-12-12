@@ -14,7 +14,7 @@
         "gpt-6.2-astra"
       ],
       "original_date": "2026-11-29",
-      "original_href": "../pirate-toy-cars/"
+      "original_href": "../classic/pirate-toy-cars/"
     },
     {
       "slug": "pirate-story",
@@ -29,7 +29,7 @@
         "gpt-6.2-astra"
       ],
       "original_date": "2026-11-29",
-      "original_href": "../pirate-story/"
+      "original_href": "../classic/pirate-story/"
     },
     {
       "slug": "tow-truck",
@@ -44,7 +44,7 @@
         "gpt-6.2-astra"
       ],
       "original_date": "2026-11-28",
-      "original_href": "../tow-truck/"
+      "original_href": "../classic/tow-truck/"
     },
     {
       "slug": "cliff-jump",
@@ -59,7 +59,7 @@
         "gpt-6.2-astra"
       ],
       "original_date": "2026-11-28",
-      "original_href": "../cliff-jump/"
+      "original_href": "../classic/cliff-jump/"
     },
     {
       "slug": "cars",
@@ -74,7 +74,7 @@
         "gpt-6.2-astra"
       ],
       "original_date": "2026-11-20",
-      "original_href": "../cars/"
+      "original_href": "../classic/cars/"
     },
     {
       "slug": "playground",
@@ -89,7 +89,7 @@
         "gpt-6-astra"
       ],
       "original_date": "2026-11-14",
-      "original_href": "../playground.html"
+      "original_href": "../classic/playground.html"
     },
     {
       "slug": "paper-car",
@@ -104,7 +104,7 @@
         "gpt-6.1-sol"
       ],
       "original_date": "2026-11-14",
-      "original_href": "../paper-car/"
+      "original_href": "../classic/paper-car/"
     },
     {
       "slug": "mole-city",
@@ -120,7 +120,7 @@
         "gpt-6.1-sol"
       ],
       "original_date": "2026-11-14",
-      "original_href": "../mole-city/"
+      "original_href": "../classic/mole-city/"
     },
     {
       "slug": "dragonfruit-compressor",
@@ -135,7 +135,7 @@
         "gpt-5.6-sol"
       ],
       "original_date": "2026-09-01",
-      "original_href": "../dragonfruit-compressor.html"
+      "original_href": "../classic/dragonfruit-compressor.html"
     },
     {
       "slug": "hydraulic-crusher",
@@ -150,7 +150,7 @@
         "gpt-5.6-sol"
       ],
       "original_date": "2026-09-01",
-      "original_href": "../hydraulic-crusher.html"
+      "original_href": "../classic/hydraulic-crusher.html"
     },
     {
       "slug": "crash-lab",
@@ -165,7 +165,7 @@
         "gpt-5.6-sol"
       ],
       "original_date": "2026-08-24",
-      "original_href": "../crash-lab.html"
+      "original_href": "../classic/crash-lab.html"
     },
     {
       "slug": "big-bang",
@@ -181,7 +181,7 @@
         "gpt-5.6-sol"
       ],
       "original_date": "2026-05-30",
-      "original_href": "../big-bang.html"
+      "original_href": "../classic/big-bang.html"
     },
     {
       "slug": "river-animals",
