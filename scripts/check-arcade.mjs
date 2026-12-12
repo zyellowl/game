@@ -16,6 +16,11 @@ for(const {slug,title,href,thumb} of games){
   assert(existsSync(thumb),thumb);
   const pages=[href.endsWith('/')?href+'index.html':href];
   if(slug==='cars')pages.push('cars/lite.html');
+  if(slug==='mole-city'){
+    pages.push('mole-city/city.html');
+    assert(get(pages[0]).includes('href="city.html"'));
+    assert(get(pages[1]).includes('href="index.html"'));
+  }
   for(const file of pages){
     const html=get(file);
     assert(html.includes('<link rel="icon"'),file);
