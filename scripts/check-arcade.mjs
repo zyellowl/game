@@ -18,6 +18,7 @@ for(const {slug,title,href,thumb} of games){
   if(slug==='cars')pages.push('cars/lite.html');
   for(const file of pages){
     const html=get(file);
+    assert(html.includes('<link rel="icon"'),file);
     assert(html.includes('<canvas')&&html.includes('</html>')&&html.includes(title),file);
     assert(!/<(?:script|img|audio|video)\b[^>]+\bsrc=["'](?:https?:)?\/\//i.test(html),file);
     assert(!/\/Users\/|file:\/\/|localhost:|127\.0\.0\.1:/.test(html),file);
