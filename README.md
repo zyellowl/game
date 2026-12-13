@@ -13,7 +13,7 @@
 | [海盗湾玩具车队](pirate-toy-cars/) | 点选玩具车或用数字键切换，空格发车 |
 | [啾啾奇想乐园](playground.html) | 切换拖车、车队、压扁、挖宝和魔法树五种玩法 |
 | [纸车车大冒险](paper-car/) | 换车道，接住五只小鸭 |
-| [小鼹鼠的汽车城](mole-city/) | 在绘本街道点小鼹鼠或按空格推木塞，切到[自由玩](mole-city/city.html)可以点车、看动物、摇大树 |
+| [小鼹鼠的汽车城](mole-city/) | 横屏看整幅跨页，点小鼹鼠或按空格推木塞。另有[上一版街景](mole-city/street.html)和[自由玩](mole-city/city.html) |
 | [火龙果奇妙压缩机](dragonfruit-compressor.html) | 在六种场景里选择物件，按住启动 |
 | [液压压车厂](hydraulic-crusher.html) | 按住压车，松手暂停，试完七种车辆 |
 | [废车撞击实验室](crash-lab.html) | 调整油门和刹车，按目标时速闯 17 关 |
