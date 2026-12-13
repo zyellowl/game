@@ -17,7 +17,7 @@ for(const {slug,title,href,thumb} of games){
   const pages=[href.endsWith('/')?href+'index.html':href];
   if(slug==='cars')pages.push('cars/lite.html');
   if(slug==='mole-city'){
-    pages.push('mole-city/city.html','mole-city/street.html');
+    pages.push('mole-city/city.html','mole-city/street.html','mole-city/spread.html');
     assert(get(pages[0]).includes('href="street.html"'));
     assert(get(pages[0]).includes('href="city.html"'));
     assert(get(pages[1]).includes('href="index.html"'));
