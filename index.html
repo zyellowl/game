@@ -38,7 +38,12 @@
 <div class="bar"><div class="library-title"><h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.9 2.7q1.1-2 2.2 0l2.5 5.2 5.6.8q2.2.3.6 2l-4 4 .9 5.7q.3 2-1.6 1l-5.1-2.7-5.1 2.7q-1.9 1-1.6-1l.9-5.7-4-4q-1.6-1.7.6-2l5.6-.8z"/></svg><span>全部游戏</span></h1><a class="classic" href="classic/" title="回到改版前的 12 款游戏"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10q0 1 1 1h12q1 0 1-1V9m-9 4h4"/></svg>旧版游戏</a></div><div class="filters" role="group" aria-label="按类型筛选">
 <button aria-pressed="true">全部</button><button aria-pressed="false">竞速</button><button aria-pressed="false">冒险</button><button aria-pressed="false">探索</button><button aria-pressed="false">实验室</button>
 </div></div>
-<div class="grid"><article class="tile" data-id="cliff-jump" data-group="竞速">
+<div class="grid"><article class="tile" data-id="solo-cliff" data-group="竞速">
+ <a href="solo-cliff/" aria-label="玩单车跳崖 3D">
+ <div class="cover"><img src="art/solo-cliff.webp" alt="" width="800" height="472"  decoding="async"></div>
+ <div class="cap"><div><h3>单车跳崖 3D</h3><p>按空格，开着赛车飞出悬崖</p></div><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4q0-2 2-1l13 8q1.5 1 0 2L8 21q-2 1-2-1Z"/></svg></span></div></a>
+ <button class="save" aria-label="收藏单车跳崖 3D" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6c-2.6-2.4-6.2-1.8-8.8 1-2.8-2.8-6.2-3.4-8.8-1C-.6 9 2.5 14 12 21 21.5 14 24.6 9 20.8 4.6Z"/></svg></button></article>
+<article class="tile" data-id="cliff-jump" data-group="竞速">
  <a href="cliff-jump/" aria-label="玩汽车跳崖大赛">
  <div class="cover"><img src="art/cliff-jump.webp" alt="" width="800" height="472"  decoding="async"></div>
  <div class="cap"><div><h3>汽车跳崖大赛</h3><p>蓄力飞越 280 米深谷</p></div><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4q0-2 2-1l13 8q1.5 1 0 2L8 21q-2 1-2-1Z"/></svg></span></div></a>
@@ -55,7 +60,7 @@
  <button class="save" aria-label="收藏啾啾的宇宙大爆炸" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6c-2.6-2.4-6.2-1.8-8.8 1-2.8-2.8-6.2-3.4-8.8-1C-.6 9 2.5 14 12 21 21.5 14 24.6 9 20.8 4.6Z"/></svg></button></article>
 <article class="tile" data-id="paper-car" data-group="冒险">
  <a href="paper-car/" aria-label="玩纸车车大冒险">
- <div class="cover"><img src="art/paper-car.webp" alt="" width="800" height="472"  decoding="async"></div>
+ <div class="cover"><img src="art/paper-car.webp" alt="" width="800" height="472" loading="lazy" decoding="async"></div>
  <div class="cap"><div><h3>纸车车大冒险</h3><p>变道接住 5 只小鸭</p></div><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4q0-2 2-1l13 8q1.5 1 0 2L8 21q-2 1-2-1Z"/></svg></span></div></a>
  <button class="save" aria-label="收藏纸车车大冒险" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6c-2.6-2.4-6.2-1.8-8.8 1-2.8-2.8-6.2-3.4-8.8-1C-.6 9 2.5 14 12 21 21.5 14 24.6 9 20.8 4.6Z"/></svg></button></article>
 <article class="tile" data-id="tow-truck" data-group="冒险">
@@ -112,7 +117,8 @@
 <p class="sr" role="status"></p>
 </main>
 <footer><span>和啾啾一起做的游戏　© 2026</span><a href="https://github.com/zyellowl/game">GitHub ↗</a><button id="log"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M4 17h15M8 8h8M8 12h4"/></svg>玩法与开发记录</button></footer>
-<dialog aria-labelledby="logTitle"><header><h2 id="logTitle">玩法与开发记录</h2><button aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></header><section data-id="cliff-jump"><h3><a href="cliff-jump/">汽车跳崖大赛 ↗</a></h3><p>在云顶断崖选一辆跑车，按住空格蓄力冲出跳台，空中翻滚，看谁飞得更远。谷底落差 280 米。</p><small>初版 2026-11-28　·　gpt-6.2-astra</small></section>
+<dialog aria-labelledby="logTitle"><header><h2 id="logTitle">玩法与开发记录</h2><button aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></header><section data-id="solo-cliff"><h3><a href="solo-cliff/">单车跳崖 3D ↗</a></h3><p>从八辆车里挑一辆，跟着它冲上跳台，飞过山谷，看车身摔瘪、轮子滚出去。短按空格发车或重玩，长按换车，松开就跑。也可以用手指向前甩。</p><small>初版 2026-12-11　·　原作模型待补充</small></section>
+<section data-id="cliff-jump"><h3><a href="cliff-jump/">汽车跳崖大赛 ↗</a></h3><p>在云顶断崖选一辆跑车，按住空格蓄力冲出跳台，空中翻滚，看谁飞得更远。谷底落差 280 米。</p><small>初版 2026-11-28　·　gpt-6.2-astra</small></section>
 <section data-id="pirate-toy-cars"><h3><a href="pirate-toy-cars/">海盗湾玩具车队 ↗</a></h3><p>海豚宝宝肚子里装着五辆玩具车，按空格把公交车、油罐车、大卡车、双层巴士和大客车一辆辆发射出去，撞上海边的大石头，直到全部撞坏。</p><small>初版 2026-11-29　·　gpt-6.2-astra</small></section>
 <section data-id="big-bang"><h3><a href="big-bang.html">啾啾的宇宙大爆炸 ↗</a></h3><p>在宇宙、山丘、恐龙、城市四个时代之间切换，点中目标就引爆，攒满能量放超级爆破。</p><small>初版 2026-05-30　·　Claude Code（模型待补充） / gpt-5.6-sol</small></section>
 <section data-id="paper-car"><h3><a href="paper-car/">纸车车大冒险 ↗</a></h3><p>开着纸做的小车换车道，接到 5 只小鸭，留心落下的星星和停着的车。</p><small>初版 2026-11-14　·　gpt-6.1-sol</small></section>

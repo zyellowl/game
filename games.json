@@ -2,6 +2,20 @@
   "note": "date 和 models 保留原作信息。updated 为本轮游戏版本日期。",
   "games": [
     {
+      "slug": "solo-cliff",
+      "href": "solo-cliff/",
+      "title": "单车跳崖 3D",
+      "summary": "从八辆车里挑一辆，跟着它冲上跳台，飞过山谷，看车身摔瘪、轮子滚出去。短按空格发车或重玩，长按换车，松开就跑。也可以用手指向前甩。",
+      "thumb": "art/solo-cliff.webp",
+      "date": "2026-12-11",
+      "models": [
+        "原作模型待补充"
+      ],
+      "updated": "2026-12-13",
+      "category": "竞速",
+      "caption": "按空格，开着赛车飞出悬崖"
+    },
+    {
       "slug": "cliff-jump",
       "href": "cliff-jump/",
       "title": "汽车跳崖大赛",
