@@ -48,6 +48,20 @@
       "caption": "海豚肚里藏着 5 辆车"
     },
     {
+      "slug": "planets",
+      "href": "planets/",
+      "title": "星球比大小",
+      "summary": "从小彗星出发，拖动星空或点「开始漫游」，让一排天体从眼前经过，一路看到可观测宇宙。点星球听讲解，也可以自由比较，或猜猜谁更大。",
+      "thumb": "art/planets.webp",
+      "date": "2026-12-13",
+      "models": [
+        "原作模型待补充"
+      ],
+      "updated": "2026-12-20",
+      "category": "探索",
+      "caption": "从彗星飞到可观测宇宙"
+    },
+    {
       "slug": "big-bang",
       "href": "big-bang.html",
       "title": "啾啾的宇宙大爆炸",

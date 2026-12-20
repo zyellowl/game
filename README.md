@@ -7,6 +7,7 @@
 | 游戏 | 操作 |
 | --- | --- |
 | [啾啾大奖赛](cars/) | 选车和赛道，按住空格加速，左右变道，C 切换镜头。也有[轻量版](cars/lite.html) |
+| [星球比大小 · 宇宙漫游](planets/) | 拖动星空或点「开始漫游」，点天体听中文讲解，也能自由比较和猜大小 |
 | [单车跳崖 3D](solo-cliff/) | 点选或按左右键换车，空格发车或重玩，长按蓄力。空中左右键翻滚，落地可慢放回看 |
 | [汽车跳崖大赛](cliff-jump/) | 蓄力后松开，冲出跳台，可切换实景与绘本 |
 | [山谷拖吊队](tow-truck/) | 放钩、起吊、行驶，选择修理厂或断崖 |
@@ -38,6 +39,8 @@ node scripts/check-arcade.mjs
 ```
 
 ## 素材与版本
+
+《星球比大小》的封面和游戏中使用了 [Solar System Scope / INOVE](https://www.solarsystemscope.com/textures/) 的球面贴图，经投影、调色、光照和合成处理，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可使用。天体数据来源和更多说明见游戏中的「同比例显示」。
 
 新版使用原创车队和游戏实机画面缩略图。三张精选插画为图像工具生成的封面美术。赛车中 Car Concept（Eric Chadwick，Darmstadt Graphics Group GmbH，CC BY 4.0）经过减面、比例调整、部件重组及重新涂装，天空采用 Greg Zaal 的 Kloppenheim 06（Poly Haven，CC0）。完整来源和 three.js、fflate 许可见比赛玩法的「素材署名」。
 
