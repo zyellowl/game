@@ -2,6 +2,20 @@
   "note": "date 和 models 保留原作信息。updated 为本轮游戏版本日期。",
   "games": [
     {
+      "slug": "bus",
+      "href": "bus/",
+      "title": "巴士飞踹赛",
+      "summary": "四辆小巴和一辆赛车同场比赛。左右选车，按确定发车。比赛时左右换道接星星，按确定飞踹超车，下键暂停。也可以点画面操作。",
+      "thumb": "art/bus.webp",
+      "date": "2026-12-26",
+      "models": [
+        "GPT-6"
+      ],
+      "updated": "2026-12-26",
+      "category": "竞速",
+      "caption": "换道接星星，伸出大脚飞踹超车"
+    },
+    {
       "slug": "solo-cliff",
       "href": "solo-cliff/",
       "title": "单车跳崖 3D",
