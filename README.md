@@ -6,6 +6,7 @@
 
 | 游戏 | 操作 |
 | --- | --- |
+| [海崖狂飙](coast-run/) | 在海崖公路驾驶三款赛车，左右换道超越五辆货车。可切到自由驾驶试跳台，也可以[比较三辆车的维修费](coast-run/#compare)。支持触屏、方向键和 WASD，需要 WebGL 2。 |
 | [巴士飞踹赛](bus/) · [Android TV 安装包](bus/bus.apk) | 3.1 版共 3 组 15 辆车，每场 9 辆。上键换组，左右选车，下键选圈数，确定发车。赛中左右变道，确定加速或飞踹，上键切换镜头，下键暂停。三维赛道需要 WebGL 2，电视版支持离线运行。 |
 | [啾啾大奖赛](cars/) | 选车和赛道，按住空格加速，左右变道，C 切换镜头。也有[轻量版](cars/lite.html) |
 | [星球比大小 · 宇宙漫游](planets/) | 拖动星空或点「开始漫游」，点天体听中文讲解，也能自由比较和猜大小 |
@@ -40,6 +41,8 @@ node scripts/check-arcade.mjs
 ```
 
 ## 素材与版本
+
+《海崖狂飙》采用原创三维车辆、程序化海岸公路和游戏实机封面。天空来自 [Kloofendal 48d Partly Cloudy](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky)，地表来自 [Asphalt 02](https://polyhaven.com/a/asphalt_02)、[Aerial Asphalt 01](https://polyhaven.com/a/aerial_asphalt_01)、[Gravelly Sand](https://polyhaven.com/a/gravelly_sand) 和 [Cliff Side](https://polyhaven.com/a/cliff_side)，按 [CC0](https://polyhaven.com/license) 使用。声音由 Sound 生成。three.js 和 Barlow 许可见游戏内的玩法说明。维修费为游戏计分。
 
 《星球比大小》的封面和游戏中使用了 [Solar System Scope / INOVE](https://www.solarsystemscope.com/textures/) 的球面贴图，经投影、调色、光照和合成处理，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可使用。天体数据来源和更多说明见游戏中的「同比例显示」。
 
